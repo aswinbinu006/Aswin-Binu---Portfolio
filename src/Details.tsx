@@ -266,7 +266,8 @@ function Contact() {
   const nameRef = useRef<HTMLInputElement>(null);
   const emailRef = useRef<HTMLInputElement>(null);
   const msgRef = useRef<HTMLTextAreaElement>(null);
-  const key = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY;
+  // Keep the existing public Web3Forms destination on hosts without a Vite override.
+  const key = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY || '1deada78-38bd-466d-a548-3e01fd66f2ff';
 
   useEffect(() => () => window.clearTimeout(copyTimerRef.current), []);
 
