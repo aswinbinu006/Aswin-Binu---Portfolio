@@ -1,5 +1,5 @@
 import { ColourRevealImage } from './components/ui/ColourRevealImage';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { projects } from './data/projects';
 import { internships } from './data/internships';
 import { leadershipRoles } from './data/leadership';
@@ -65,13 +65,8 @@ function Skill({ name }: { name: string }) {
   );
 }
 
-function useScrollLinkedProjects() {
-  // A media query only changes when a breakpoint is crossed. This avoids
-  // recomputing the whole track while the mobile address bar slides away.
-  const query = useMemo(() => matchMedia(
-    '(prefers-reduced-motion: no-preference) and (min-width: 761px) and (min-height: 720px), ' +
-    '(prefers-reduced-motion: no-preference) and (min-width: 360px) and (max-width: 760px) and (min-height: 810px)'
-  ), []);
+function useMedia(condition: string) {
+  const query = useMemo(() => matchMedia(condition), [condition]);
   const [enabled, setEnabled] = useState(query.matches);
   useEffect(() => {
     const update = () => setEnabled(query.matches);
@@ -92,7 +87,7 @@ function Work() {
   );
 
   const [active, setActive] = useState(0);
-  const scrollLinked = useScrollLinkedProjects();
+  const scrollLinked = useMedia('(prefers-reduced-motion: no-preference) and (min-width: 761px) and (min-height: 720px)');
   const trackRef = useRef<HTMLElement>(null);
   const destination = useRef<number | null>(null);
 
@@ -174,6 +169,12 @@ function Work() {
   const selectProject = (index: number) => {
     const clamped = Math.max(0, Math.min(orderedProjects.length - 1, index));
     setActive(clamped);
+    if (matchMedia("(max-width:760px)").matches && trackRef.current) {
+      const panel = trackRef.current.querySelector(".project-panel");
+      if (panel && panel.getBoundingClientRect().top < 76) {
+        requestAnimationFrame(() => trackRef.current?.querySelector(".project-panel")?.scrollIntoView({block:"start"}));
+      }
+    }
     if (!scrollLinked || !trackRef.current) return;
     const track = trackRef.current;
     const total = track.offsetHeight - (track.firstElementChild?.clientHeight || window.innerHeight);
@@ -429,7 +430,19 @@ function Contact() {
   );
 }
 
+function RecordGroup({ mobile, title, children }: {mobile: boolean; title: string; children: ReactNode}) {
+  if (!mobile) return <>{children}</>;
+  return (
+    <details className="mobile-record">
+      <summary>{title}</summary>
+      {children}
+    </details>
+  );
+}
+
 export default function Details() {
+  const mobile = useMedia('(max-width: 760px)');
+  const [expanded, setExpanded] = useState(false);
   const [selected, setSelected] = useState(certificates[0]);
   const job = internships[0];
 
@@ -448,6 +461,28 @@ export default function Details() {
   const externalCertUrl =
     selected.credentialUrl && !selected.credentialUrl.startsWith('/') ? selected.credentialUrl : undefined;
 
+  const preview = (
+          <div id="certificate-preview" className="credential-preview" key={selected.id}>
+            {selected.image && <ColourRevealImage src={selected.image.src} alt={selected.image.alt || selected.title} />}
+            <div className="credential-meta">
+              {selected.credentialId && selected.credentialId !== 'verify.onwingspan.com' && (
+                <small>Credential ID: {selected.credentialId}</small>
+              )}
+              <div className="credential-links">
+                {localCertDoc && (
+                  <a href={localCertDoc} target="_blank" rel="noreferrer">
+                    View certificate
+                  </a>
+                )}
+                {externalCertUrl && (
+                  <a href={externalCertUrl} target="_blank" rel="noreferrer">
+                    Verify credential
+                  </a>
+                )}
+              </div>
+            </div>
+          </div>
+  );
   return (
     <>
       <Work />
@@ -459,6 +494,7 @@ export default function Details() {
           <div>
             <h3>{job.role}</h3>
             {job.company}
+            <RecordGroup mobile={mobile} title="Internship details">
             <p>
               I built and validated regression and classification models and documented the experiments in Jupyter
               notebooks.
@@ -469,6 +505,7 @@ export default function Details() {
             <a href="/documents/maincrafts-letter-of-recommendation.pdf" target="_blank" rel="noreferrer">
               Recommendation letter
             </a>
+            </RecordGroup>
           </div>
           <small>{job.period}</small>
         </article>
@@ -483,14 +520,15 @@ export default function Details() {
             <div>
               <h3>{r.title}</h3>
               {r.organization}
-              <p>{r.description}</p>
+              <RecordGroup mobile={mobile} title="Responsibilities"><p>{r.description}</p></RecordGroup>
             </div>
             <small>{r.period}</small>
           </article>
         ))}
 
           <div className="academics-block">
-            <h3>School</h3>
+            <RecordGroup mobile={mobile} title="School results">
+            {!mobile && <h3>School</h3>}
             <p>{schoolRecords['10th'].institution}, {schoolRecords['10th'].location}</p>
             {(['10th', '12th'] as const).map(key => {
               const rec = schoolRecords[key];
@@ -511,10 +549,11 @@ export default function Details() {
                 </article>
               );
             })}
+            </RecordGroup>
           </div>
 
           <div className="academics-block">
-            <h3>College</h3>
+            {!mobile && <h3>College</h3>}
             {academicRows.filter(row => row.id === 'btech').map(r => (
               <div key={r.id}>
                 <strong>{r.stage}</strong>
@@ -522,6 +561,7 @@ export default function Details() {
                 <strong>{r.score} {r.scoreSub}</strong>
               </div>
             ))}
+            <RecordGroup mobile={mobile} title="Semester results">
             {universityRecord.semesters.map(sem => (
               <article className="result" key={sem.label}>
                 <h4>{sem.label.replace('Sem ', 'Semester ')}</h4>
@@ -537,6 +577,7 @@ export default function Details() {
                 </details>
               </article>
             ))}
+            </RecordGroup>
           </div>
         </div>
       </section>
@@ -569,40 +610,31 @@ export default function Details() {
                 </div>
                 <button
                   type="button"
-                  aria-label={'Preview ' + c.title}
-                  aria-pressed={selected.id === c.id}
-                  onClick={() => {
+                  aria-label={(mobile && expanded && selected.id === c.id ? 'Hide ' : 'Preview ') + c.title}
+                  aria-pressed={mobile ? undefined : selected.id === c.id}
+                  aria-expanded={mobile ? expanded && selected.id === c.id : undefined}
+                  onClick={event => {
+                    const row = event.currentTarget.closest('.credential');
+                    const opening = !expanded || selected.id !== c.id;
                     setSelected(c);
-                    if (matchMedia('(max-width: 760px)').matches) {
-                      requestAnimationFrame(() => document.getElementById('certificate-preview')?.scrollIntoView({block: 'start'}));
-                    }
+                    if (!mobile) return;
+                    setExpanded(opening);
+                    if (opening) requestAnimationFrame(() => {
+                      if (!row) return;
+                      const bounds = row.getBoundingClientRect();
+                      if (bounds.top < 80 || bounds.bottom > innerHeight) {
+                        row.scrollIntoView({block: 'start', behavior: 'instant'});
+                      }
+                    });
                   }}
                 >
-                  {selected.id === c.id ? 'Selected' : 'Preview'}
+                  {mobile ? expanded && selected.id === c.id ? 'Hide' : 'Preview' : selected.id === c.id ? 'Selected' : 'Preview'}
                 </button>
+                {mobile && expanded && selected.id === c.id && preview}
               </div>
             ))}
           </div>
-          <div id="certificate-preview" className="credential-preview" key={selected.id}>
-            {selected.image && <ColourRevealImage src={selected.image.src} alt={selected.image.alt || selected.title} />}
-            <div className="credential-meta">
-              {selected.credentialId && selected.credentialId !== 'verify.onwingspan.com' && (
-                <small>Credential ID: {selected.credentialId}</small>
-              )}
-              <div className="credential-links">
-                {localCertDoc && (
-                  <a href={localCertDoc} target="_blank" rel="noreferrer">
-                    View certificate
-                  </a>
-                )}
-                {externalCertUrl && (
-                  <a href={externalCertUrl} target="_blank" rel="noreferrer">
-                    Verify credential
-                  </a>
-                )}
-              </div>
-            </div>
-          </div>
+          {!mobile && preview}
         </div>
       </section>
 

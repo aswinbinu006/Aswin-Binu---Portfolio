@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none">
-  <filter id="soft"><feGaussianBlur stdDeviation="1.15"/></filter>
-  <path filter="url(#soft)" fill="white" d="M-4 104V78Q3 65 34 61L32 54Q24 50 23 45C9 25 13 5 40 3Q76 -3 74 29L72 35Q80 43 71 55L67 59Q90 64 104 76V104Z"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 554" preserveAspectRatio="none">
+  <filter id="soft"><feGaussianBlur stdDeviation="1.8"/></filter>
+  <path filter="url(#soft)" fill="white" d="M-10 564V422C32 351 73 365 163 340L155 302Q132 300 110 254C38 100 102 26 222 23Q383 30 344 199Q371 290 330 333Q421 358 490 422V564Z"/>
 </svg>

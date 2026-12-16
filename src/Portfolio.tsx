@@ -148,6 +148,17 @@ export default function Portfolio() {
   const [retryKey, setRetryKey] = useState(0);
   const trigger = useRef<HTMLButtonElement>(null);
   const about = useRef<HTMLElement>(null);
+  const mobileMenu = useRef<HTMLDialogElement>(null);
+
+  useEffect(() => {
+    const phone = matchMedia('(max-width: 760px)');
+    const reset = () => {
+      mobileMenu.current?.close();
+      open(false);
+    };
+    phone.addEventListener('change', reset);
+    return () => phone.removeEventListener('change', reset);
+  }, []);
 
 
   const prepareDetails = () => {
@@ -234,6 +245,11 @@ export default function Portfolio() {
         <a href="#home" onClick={() => open(false)}>
           <img className="logo" width="600" height="300" src={logo} alt="Aswin Binu home" />
         </a>
+        <button className="phone-trigger" type="button" aria-haspopup="dialog" aria-controls="phone-menu"
+          onClick={() => {
+            mobileMenu.current?.showModal();
+            prepareDetails();
+          }}>Menu</button>
         <button className="menu-toggle" ref={trigger} type="button" aria-expanded={menu} aria-controls="nav" onClick={() => open(!menu)}>
           {menu ? 'Close' : 'Menu'}
         </button>
@@ -258,6 +274,20 @@ export default function Portfolio() {
           </a>
         </nav>
       </header>
+      <dialog id="phone-menu" ref={mobileMenu} aria-label="Site menu" data-lenis-prevent="">
+        <button type="button" onClick={() => mobileMenu.current?.close()}>
+          Close <span aria-hidden="true">×</span>
+        </button>
+        <nav aria-label="Portfolio sections" onClick={event => {
+          if (event.target instanceof Element && event.target.closest('a')) mobileMenu.current?.close();
+        }}>
+          <a href="#home">Home</a>
+          {Object.entries(links).map(([id, label]) => (
+            <a key={id} href={'#' + id}>{id === 'projects' ? 'Projects' : label}</a>
+          ))}
+          <a href={site.resumeUrl} target="_blank" rel="noreferrer">Resume</a>
+        </nav>
+      </dialog>
       <main id="main-content" tabIndex={-1}>
         <InteractiveGrid />
         <section id="home">

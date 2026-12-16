@@ -16,6 +16,7 @@ export function InteractiveGrid({cellSize, className, ...props}: InteractiveGrid
     if (!svg || !parent) return;
     const motion = matchMedia('(prefers-reduced-motion: reduce)');
     let active: SVGRectElement | null = null;
+    const fading = new Map<string, SVGRectElement>();
     let frame = 0;
     let x = 0, y = 0;
     const leave = () => {
@@ -24,8 +25,13 @@ export function InteractiveGrid({cellSize, className, ...props}: InteractiveGrid
       const cell = active;
       active = null;
       if (cell) {
+        const key = cell.dataset.position!;
+        fading.set(key, cell);
         const fade = cell.animate([{opacity: .15}, {opacity: 0}], {duration: 850, easing: 'ease-out'});
-        fade.onfinish = () => cell.remove();
+        fade.onfinish = () => {
+          if (fading.get(key) === cell) fading.delete(key);
+          cell.remove();
+        };
       }
     };
     const draw = () => {
@@ -39,7 +45,11 @@ export function InteractiveGrid({cellSize, className, ...props}: InteractiveGrid
       if (active && active.x.baseVal.value === left && active.y.baseVal.value === top) return;
       leave();
       active = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
-      active.setAttribute('x', String(left));
+      const key = left + "," + top;
+      fading.get(key)?.remove();
+      fading.delete(key);
+      active.dataset.position = key;
+      active.setAttribute("x", String(left));
       active.setAttribute('y', String(top));
       active.setAttribute('width', String(step));
       active.setAttribute('height', String(step));

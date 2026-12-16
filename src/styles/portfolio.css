@@ -593,8 +593,14 @@ main section:not(#home) h2{width:fit-content;max-width:100%}
   stroke-width:var(--cell);color:#fff;
 }
 #home .portrait,.about-portrait {
-  mask-image:var(--outline),linear-gradient(#000 77%, transparent);
-  mask-size:100% 100%;mask-repeat:no-repeat;mask-composite:intersect;
+  mask-image:var(--outline);
+  mask-size:100% 100%;mask-repeat:no-repeat;mask-composite:add;
+  background:#090909;
+}
+/* Fade to the page colour inside the silhouette, keeping the grid underneath. */
+#home .portrait::after,.about-portrait::after {
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(transparent 83%,#09090936 88%,#090909bd 95%,#090909 100%);
 }
 #home .portrait{--outline:url('/hero-mask.svg')}
 .about-portrait{--outline:url('/about-mask.svg')}
@@ -647,5 +653,97 @@ header nav.open a+a{margin:0}
   @media(max-width:760px){
     html:not([data-motion=limited]) nav.open{animation-name:unroll}
     @keyframes unroll{from{clip-path:inset(0 0 100%);transform:translateY(-14px)}to{clip-path:inset(0);transform:none}}
+  }
+}
+
+/* Touch layouts keep navigation and choices close to the content. */
+@media(max-width:760px){
+  header .menu-toggle{display:none}
+  header .phone-trigger{display:flex;min-width:48px;justify-content:center;text-decoration:none}
+  html:has(#phone-menu[open]){overflow:hidden}
+  #phone-menu{
+    inset:0;border:0;margin:0;max-width:none;max-height:none;width:100%;
+    height:100dvh;background:#050505;color:#fafafa;box-sizing:border-box;
+    padding:0 var(--edge) max(24px,env(safe-area-inset-bottom));
+    overscroll-behavior:contain;overflow-y:auto;
+  }
+  #phone-menu::backdrop{background:#050505}
+  #phone-menu>button{
+    position:sticky;top:0;z-index:1;display:flex;width:100%;justify-content:flex-end;outline-offset:-4px;
+    gap:12px;background:#050505;min-height:72px;text-decoration:none;
+    padding-top:env(safe-area-inset-top);
+  }
+  #phone-menu button span{font-size:32px;line-height:1}
+  #phone-menu nav{display:grid;margin-top:clamp(8px,calc((100dvh - 600px) / 3),14dvh)}
+  #phone-menu nav a{
+    display:flex;margin:0;min-height:clamp(50px,7.7dvh,76px);
+    font-size:clamp(22px,7.6vw,38px);font-weight:600;letter-spacing:-.04em;
+    line-height:1.12;text-decoration:none;padding-block:8px;scroll-margin-top:76px;
+  }
+  #phone-menu a:last-child{font-size:19px;color:#bbb;text-decoration:underline;margin-top:12px}
+  #phone-menu a:active{color:#aaa}
+  #projects .projects-stage h2,#internships h2{margin-bottom:22px}
+  #projects .selector-tabs{
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px;
+    margin:0 0 24px;
+  }
+  #projects .selector-tabs button{
+    min-width:0;min-height:48px;text-decoration:none;color:#bbb;
+    font-size:clamp(15px,4.3vw,18px);justify-content:flex-start;
+    border-bottom:1px solid #303030;
+  }
+  #projects .selector-tabs small,#projects select{display:none}
+  #projects .selector-tabs button[aria-pressed=true]{color:white;font-weight:700;border-color:white}
+  #projects .project-panel{scroll-margin-top:6px}
+  #internships h2{text-align:left;line-height:1.12;padding:0;font-size:clamp(26px,7.6vw,34px)}
+  #internships h2 span{display:inline;font-size:inherit}
+  #internships .experience-list>article{
+    grid-template-columns:36px 1fr;gap:6px 12px;padding:16px 0;
+    font-size:15px;line-height:1.35;transform:none;
+  }
+  #internships .experience-list>article img{width:36px;grid-row:1/3}
+  #internships .experience-list>article>small{grid-column:2;grid-row:1;font-size:14px;color:#bbb}
+  #internships .experience-list>article>div{grid-column:2;grid-row:2}
+  #internships .experience-list h3{margin:0 0 4px;font-size:19px}
+  #internships .academics-block{margin-top:8px;padding-top:12px;font-size:16px}
+  .mobile-record>summary{
+    display:flex;justify-content:space-between;width:100%;gap:8px;
+    min-height:46px;font-size:16px;line-height:1.4;text-decoration:none;
+  }
+  .mobile-record>summary::after{content:"+";font-size:21px;width:24px;text-align:center}
+  .mobile-record[open]>summary::after{content:"−"}
+  .academics-block>.mobile-record>summary{font-size:18px;font-weight:600}
+  #credentials .credential{
+    display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;
+    scroll-margin-top:4px;font-size:16px;line-height:1.35;
+  }
+  #credentials .credential small{font-size:14px;line-height:1.35}
+  #credentials .credential button{min-width:64px;justify-content:flex-end}
+  #credentials .credential-preview{position:static;grid-column:1/-1;width:100%}
+  #credentials .credential-preview img{aspect-ratio:1.42;object-fit:contain}
+  #credentials .credential-links{gap:0 16px;font-size:15px}
+}
+@media(max-width:760px) and (prefers-reduced-motion:no-preference){
+  html:not([data-motion=limited]) #phone-menu,
+  html:not([data-motion=limited]) #phone-menu::backdrop{
+    transition:opacity .22s ease,display .22s allow-discrete,overlay .22s allow-discrete;
+    opacity:0;
+  }
+  html:not([data-motion=limited]) #phone-menu[open],
+  html:not([data-motion=limited]) #phone-menu[open]::backdrop{opacity:1}
+  @starting-style{
+    html:not([data-motion=limited]) #phone-menu[open],
+    html:not([data-motion=limited]) #phone-menu[open]::backdrop{opacity:0}
+  }
+  html:not([data-motion=limited]) #phone-menu[open] nav a{
+    animation:menu-line .34s cubic-bezier(.2,.7,.2,1) .21s both;
+  }
+  #phone-menu nav a:nth-child(n+3){--delay:45ms}
+  #phone-menu nav a:nth-child(n+5){--delay:90ms}
+  #phone-menu nav a:nth-child(n+7){--delay:135ms}
+  html:not([data-motion=limited]) #phone-menu[open] nav a{animation-delay:calc(220ms + var(--delay,0ms))}
+  @keyframes menu-line{
+    from{clip-path:inset(0 100% 0 0);transform:translateX(-12px)}
+    to{clip-path:inset(0);transform:none}
   }
 }
