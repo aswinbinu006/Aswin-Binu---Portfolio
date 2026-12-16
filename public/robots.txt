@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://aswinbinu.dev/sitemap.xml
+Sitemap: https://aswin-binu.vercel.app/sitemap.xml

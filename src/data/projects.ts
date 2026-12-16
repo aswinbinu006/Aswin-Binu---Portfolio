@@ -79,14 +79,15 @@ export const projects: Project[] = [
   {
     id: "finsight-ai",
     title: "FinSight AI",
-    summary: "Institutional-grade financial intelligence platform powered by AI with XGBoost behavioral scoring, subscription waste tracking, and cash flow forecasting.",
+    cardImage: { src: "/assets/project-finsight.png", alt: "FinSight AI project preview" },
+    summary: "Financial analysis application with XGBoost behavioral scoring, subscription waste tracking, and cash flow forecasting.",
     tags: ["React 19", "FastAPI", "Python", "XGBoost", "Firebase", "Gemini AI"],
     featured: false,
     role: "Full Stack & AI Developer",
     contribution: "Architected the full-stack financial analysis platform using React 19 and Python FastAPI: trained XGBoost health scoring models, implemented Gemini AI financial advisors, built transaction classification pipelines, and configured Firebase authentication with real-time Firestore sync.",
     year: "2026",
     duration: "3 months",
-    description: "FinSight AI is an institutional-grade financial intelligence platform. Built with a React 19 frontend and Python FastAPI backend, it provides behavioral financial profiling, ML-driven financial health score prediction (XGBoost), subscription waste identification, wealth simulation, and real-time Firebase sync with offline fallback scoring.",
+    description: "FinSight AI is a financial analysis application. Built with a React 19 frontend and Python FastAPI backend, it provides behavioral financial profiling, ML-driven financial health score prediction (XGBoost), subscription waste identification, wealth simulation, and real-time Firebase sync with offline fallback scoring.",
     highlights: [
       {
         title: "Behavioral Profiling & ML Health Score",
@@ -107,6 +108,7 @@ export const projects: Project[] = [
   {
     id: "prashikshan",
     title: "Prashikshan",
+    cardImage: { src: "/assets/project-prashikshan.png", alt: "Prashikshan project preview" },
     summary: "AI-powered internship management platform for the Indian educational ecosystem connecting students, colleges, and companies with verified APAAR/ABC IDs.",
     tags: ["React 18", "Node.js", "Express", "MongoDB", "NLP", "Socket.io"],
     featured: false,
@@ -135,6 +137,7 @@ export const projects: Project[] = [
   {
     id: "civicsetu",
     title: "CivicSetu",
+    cardImage: { src: "/assets/project-civicsetu.png", alt: "CivicSetu project preview" },
     summary: "Smart civic issue reporting and municipal management system bridging citizens and urban authorities with geotagged incident tracking.",
     tags: ["Flutter", "React 18", "Firebase", "Leaflet", "GPS Geolocation", "Node.js"],
     featured: false,
@@ -163,6 +166,7 @@ export const projects: Project[] = [
   {
     id: "smartscholars",
     title: "SmartScholars",
+    cardImage: { src: "/assets/project-smartscholars.png", alt: "SmartScholars project preview" },
     summary: "Predictive student academic performance and early intervention system using machine learning ensemble regression models.",
     tags: ["Python", "Flask", "Scikit-learn", "XGBoost", "Random Forest", "Pandas"],
     featured: false,

@@ -73,7 +73,9 @@ projects.forEach((p: Project) => {
     error(`${prefix} missing "contribution" field (what you personally built)`);
   }
 
-  if (!p.liveUrl || p.liveUrl.includes('.demo')) {
+  if (!p.liveUrl && p.githubUrl) {
+    ok(prefix + ' Source-only project with repository link');
+  } else if (!p.liveUrl || p.liveUrl.includes('.demo')) {
     warn(`${prefix} liveUrl points to .demo domain — deploy real demo or remove button`);
   } else {
     ok(`${prefix} liveUrl: ${p.liveUrl}`);
