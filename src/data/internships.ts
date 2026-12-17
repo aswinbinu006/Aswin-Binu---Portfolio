@@ -25,17 +25,9 @@ export const internships: Internship[] = [
       'Delivered fully validated ML models with reproducible notebooks and reports, earning an official Letter of Recommendation and Certificate of Completion.',
     certificateUrl: '/documents/maincrafts-internship-certificate.pdf',
     letterOfRecommendationUrl: '/documents/maincrafts-letter-of-recommendation.pdf',
-    certificateImage: {
-      src: '/assets/internship-maincrafts-cert.png',
-      alt: 'Maincrafts Technology Certificate of Internship - Aswin Binu',
-    },
-    letterOfRecommendationImage: {
-      src: '/assets/internship-maincrafts-lor.png',
-      alt: 'Maincrafts Technology Letter of Recommendation - Aswin Binu',
-    },
     companyWebsiteUrl: 'https://maincrafts.com',
     logo: {
-      src: '/assets/maincrafts-logo.png',
+      src: '/assets/maincrafts.com.png',
       alt: 'Maincrafts Technology Logo',
     },
     verification: 'verified',

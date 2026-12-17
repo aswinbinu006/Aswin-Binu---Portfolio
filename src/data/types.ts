@@ -18,7 +18,6 @@ export interface Project {
   summary: string;
   tags: string[];
   cardImage?: ImageAsset;
-  screenshots?: ImageAsset[];
   role?: string;
   contribution?: string;
   contributors?: string[];
@@ -57,25 +56,7 @@ export interface Certificate {
   credentialId?: string;
   credentialUrl?: string;
   image?: ImageAsset;
-  fullImage?: ImageAsset;
-  verification: Verification;
-}
-
-export interface EventItem {
-  id: string;
-  title: string;
-  subtitle?: string;
-  period?: string;
-  meta?: string;
-  role?: string;
-  description?: string;
-  teamSize?: string | number;
-  participants?: string | number;
-  tags?: string[];
-  badge?: string;
-  poster?: ImageAsset;
-  photos?: ImageAsset[];
-  photosUrl?: string;
+  documentUrl: string;
   verification: Verification;
 }
 
@@ -137,8 +118,6 @@ export interface Internship {
   outcome: string;
   certificateUrl?: string;
   letterOfRecommendationUrl?: string;
-  certificateImage?: ImageAsset;
-  letterOfRecommendationImage?: ImageAsset;
   companyWebsiteUrl?: string;
   logo?: ImageAsset;
   verification: Verification;

@@ -36,14 +36,6 @@ const caseNotes: Record<string, [string, string]> = {
     'I built four role-specific portals with student ID checks, résumé scoring and academic credit mapping.',
   ],
 };
-const certificateDocs: Record<string, string> = {
-  'udemy-agentic-ai': '/documents/udemy-agentic-ai.pdf',
-  'servicenow-virtual-internship': '/documents/servicenow-virtual-internship.pdf',
-  'redhat-rh124': '/documents/redhat-rh124-system-admin.pdf',
-  'infosys-dsa-python': '/documents/infosys-dsa-python.pdf',
-  'redhat-python-ad141': '/documents/redhat-python-ad141.pdf',
-};
-
 function getProjectImage(project: (typeof projects)[number]) {
   return project.cardImage?.src || '/assets/project-' + project.id.replace('-ai', '') + '.png';
 }
@@ -457,7 +449,7 @@ export default function Details() {
     }
   }, []);
 
-  const localCertDoc = certificateDocs[selected.id];
+  const localCertDoc = selected.documentUrl;
   const externalCertUrl =
     selected.credentialUrl && !selected.credentialUrl.startsWith('/') ? selected.credentialUrl : undefined;
 
@@ -490,36 +482,36 @@ export default function Details() {
         <h2>Experience <span>&amp;</span> Academics</h2>
         <div className="experience-list">
         <article>
-          <img loading="lazy" decoding="async" src="/assets/maincrafts.com.png" alt="" />
+          <img loading="lazy" decoding="async" src={job.logo?.src} alt="" />
           <div>
             <h3>{job.role}</h3>
-            {job.company}
+            <span className="organization">{job.company}</span>
             <RecordGroup mobile={mobile} title="Internship details">
             <p>
               I built and validated regression and classification models and documented the experiments in Jupyter
               notebooks.
             </p>
-            <a href="/documents/maincrafts-internship-certificate.pdf" target="_blank" rel="noreferrer">
+            <a href={job.certificateUrl} target="_blank" rel="noreferrer">
               Internship certificate
             </a>
-            <a href="/documents/maincrafts-letter-of-recommendation.pdf" target="_blank" rel="noreferrer">
+            <a href={job.letterOfRecommendationUrl} target="_blank" rel="noreferrer">
               Recommendation letter
             </a>
             </RecordGroup>
           </div>
           <small>{job.period}</small>
         </article>
-        {[...leadershipRoles].reverse().map((r) => (
+        {leadershipRoles.map((r) => (
           <article key={r.id}>
             <img
               loading="lazy"
               decoding="async"
               alt=""
-              src={r.id === 'ieee-chair' ? '/assets/www.ieee.org.png' : '/assets/csi-india.org.png'}
+              src={r.logo}
             />
             <div>
               <h3>{r.title}</h3>
-              {r.organization}
+              <span className="organization">{r.organization}</span>
               <RecordGroup mobile={mobile} title="Responsibilities"><p>{r.description}</p></RecordGroup>
             </div>
             <small>{r.period}</small>

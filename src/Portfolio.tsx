@@ -1,13 +1,12 @@
 import { InteractiveGrid } from '@/components/ui/interactive-grid';
 import { useSmoothScroll } from './hooks/useSmoothScroll';
-import { ColourRevealImage } from './components/ui/ColourRevealImage';
 import { useSpatialScroll } from './hooks/useSpatialScroll';
 import { Component, lazy, ReactNode, Suspense, useEffect, useRef, useState } from 'react';
 import { Analytics } from '@vercel/analytics/react';
 import { useMotionBudget } from './hooks/useMotionBudget';
 import { useReferralTracking } from './lib/analytics';
 import { siteConfig as site } from './data/site';
-import logo from '../logo.webp';
+const logo = '/logo.webp';
 
 const loadDetails = () => import('./Details');
 const Details = lazy(loadDetails);
@@ -291,16 +290,17 @@ export default function Portfolio() {
       <main id="main-content" tabIndex={-1}>
         <InteractiveGrid />
         <section id="home">
-          <ColourRevealImage
-            className="portrait"
-            width="960"
-            height="1200"
-            alt="Aswin Binu"
-            src="/assets/portrait-colour-960.webp"
-            srcSet="/assets/portrait-colour-480.webp 480w, /assets/portrait-colour-960.webp 960w"
-            sizes="(max-width:760px) 88vw, 44vw"
-            fetchPriority="high"
-          />
+          <div className="portrait">
+            <img
+              width="960"
+              height="1200"
+              alt="Aswin Binu"
+              src="/assets/portrait-colour-960.webp"
+              srcSet="/assets/portrait-colour-480.webp 480w, /assets/portrait-colour-960.webp 960w"
+              sizes="(max-width:760px) 88vw, 44vw"
+              fetchPriority="high"
+            />
+          </div>
           <h1>
             <span>Aswin</span> <span>Binu</span>
           </h1>
@@ -310,7 +310,7 @@ export default function Portfolio() {
           <div className="baseline">
             <p>
               Computer Science student at SIT Nagpur
-              <br />I build machine learning tools and web apps.
+              <br />I build <em>machine learning tools</em> and <em>web apps</em>.
             </p>
             <a href="#projects" onMouseEnter={prepareDetails} onFocus={prepareDetails} onClick={prepareDetails}>
               View work
@@ -318,17 +318,7 @@ export default function Portfolio() {
           </div>
         </section>
         <section id="about" ref={about}>
-          <div className="about-media">
-            <ColourRevealImage
-              className="about-portrait"
-              width="780"
-              height="900"
-              alt="Aswin Binu"
-              src="/assets/about-colour-960.webp"
-              srcSet="/assets/about-colour-480.webp 480w, /assets/about-colour-960.webp 960w"
-              sizes="(max-width:760px) 88vw, 44vw"
-            />
-          </div>
+          <div className="about-media" aria-hidden="true" />
           <div>
             <h2>About</h2>
             <p>

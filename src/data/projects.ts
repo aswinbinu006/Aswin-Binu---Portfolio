@@ -10,10 +10,6 @@ export const projects: Project[] = [
       src: "/assets/careerpilot-live.png",
       alt: "CareerPilot Live Platform Showcase",
     },
-    screenshots: [
-      { src: "/assets/careerpilot-live.png", alt: "CareerPilot Live Platform" },
-      { src: "/assets/project-careerpilot.png", alt: "CareerPilot Advisory Engine" },
-    ],
     featured: true,
     role: "Creator & Lead Developer",
     contribution: "Designed and implemented the complete career advisory platform from scratch, including multi-stream guidance pipelines, NIRF ranking and exam cutoff analysis engines, responsive UI with modern typography and animations, and production deployment on Vercel.",
@@ -47,11 +43,6 @@ export const projects: Project[] = [
       src: "/assets/learnpath-live.png",
       alt: "LearnPath AI Live Platform Showcase",
     },
-    screenshots: [
-      { src: "/assets/learnpath-live.png", alt: "LearnPath AI Live Dashboard" },
-      { src: "/assets/learnpath-featured.png", alt: "LearnPath AI Learning Journey & Roadmap" },
-      { src: "/assets/project-learnpath.png", alt: "Adaptive Assessment & Diagnostic Engine" },
-    ],
     featured: false,
     role: "AI / Full Stack Developer",
     contribution: "Architected adaptive curriculum generation algorithms, real-time AI mentorship conversational interface, concept diagnostic modules, and visual milestone tracking dashboards.",

@@ -26,3 +26,11 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+# Local handoff, design studies and private uploads
+/AGENTS.md
+/docs/
+/doc/
+/Portfolio-Redesign-Handoff/
+/Portfolio-Documents/
+/.motion-preview/
+/images/

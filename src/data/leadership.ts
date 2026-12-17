@@ -7,7 +7,7 @@ export const leadershipRoles: LeadershipRole[] = [
     organization: "CSI Student Chapter, SIT Nagpur",
     period: "July 2025 – June 2026",
     description: "I organised technical events, coordinated student teams and managed logistics.",
-    logo: "/assets/csi-logo.svg",
+    logo: "/assets/csi-india.org.png",
     verification: "verified",
   },
   {
@@ -16,7 +16,7 @@ export const leadershipRoles: LeadershipRole[] = [
     organization: "IEEE Student Branch, SIT Nagpur",
     period: "July 2026 – June 2027",
     description: "I was elected to lead the branch and coordinate technical programmes with faculty and industry partners.",
-    logo: "/assets/ieee-logo.svg",
+    logo: "/assets/www.ieee.org.png",
     verification: "verified",
   },
 ];

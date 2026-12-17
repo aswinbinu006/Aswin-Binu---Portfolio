@@ -8,10 +8,10 @@
 import { siteConfig } from '../src/data/site';
 import { projects } from '../src/data/projects';
 import { certificates } from '../src/data/certificates';
-import { events } from '../src/data/events';
+import { internships } from '../src/data/internships';
 import { leadershipRoles } from '../src/data/leadership';
 import { universityRecord, schoolRecords, academicRows } from '../src/data/academics';
-import { Project, Certificate, EventItem, LeadershipRole } from '../src/data/types';
+import { Project, Certificate, LeadershipRole } from '../src/data/types';
 
 interface ValidationResult {
   passed: boolean;
@@ -37,7 +37,7 @@ function ok(msg: string) {
 // ---- 1. Site Config ----
 console.log('\n📋 Validating siteConfig...');
 if (!siteConfig.resumeUrl || siteConfig.resumeUrl === '#resume') {
-  error('resumeUrl is placeholder ("#resume") — add public/resume.pdf and update to "/resume.pdf"');
+  error('resumeUrl is placeholder ("#resume") — add the current resume under public/documents');
 } else {
   ok(`resumeUrl: ${siteConfig.resumeUrl}`);
 }
@@ -105,10 +105,10 @@ certificates.forEach((c: Certificate) => {
     error(`${prefix} verification is "placeholder"`);
   }
 
-  if (!c.credentialUrl || c.credentialUrl.includes('credential.net') || c.credentialUrl === '#') {
+  if (!c.documentUrl || c.credentialUrl?.includes('credential.net') || c.credentialUrl === '#') {
     error(`${prefix} credentialUrl is placeholder or generic — must be real verification URL or document link`);
   } else {
-    ok(`${prefix} credentialUrl: ${c.credentialUrl}`);
+    ok(`${prefix} credential: ${c.credentialUrl || c.documentUrl}`);
   }
 
   if (!c.image) {
@@ -118,23 +118,7 @@ certificates.forEach((c: Certificate) => {
 
 ok(`${certificates.length} certificates checked`);
 
-// ---- 4. Events ----
-console.log('\n🎪 Validating events...');
-events.forEach((e: EventItem) => {
-  const prefix = `[${e.id}]`;
-
-  if (e.verification === 'placeholder') {
-    error(`${prefix} verification is "placeholder"`);
-  }
-
-  if (e.badge && !e.poster) {
-    warn(`${prefix} has badge but no poster image`);
-  }
-});
-
-ok(`${events.length} events checked`);
-
-// ---- 5. Leadership ----
+// ---- 4. Leadership ----
 console.log('\n👑 Validating leadership roles...');
 leadershipRoles.forEach((l: LeadershipRole) => {
   const prefix = `[${l.id}]`;
@@ -150,7 +134,7 @@ leadershipRoles.forEach((l: LeadershipRole) => {
 
 ok(`${leadershipRoles.length} leadership roles checked`);
 
-// ---- 6. Academics ----
+// ---- 5. Academics ----
 console.log('\n🎓 Validating academics...');
 
 // Cross-check academicRows with universityRecord
@@ -181,28 +165,32 @@ Object.entries(schoolRecords).forEach(([key, record]) => {
   }
 });
 
-// ---- 7. Resume PDF existence ----
-console.log('\n📄 Checking resume PDF...');
+// ---- 6. Public documents and media ----
+console.log('\n📄 Checking public documents...');
 const fs = await import('fs');
 const path = await import('path');
-const resumePath = path.resolve('public/resume.pdf');
-if (fs.existsSync(resumePath)) {
-  ok('public/resume.pdf exists');
-} else {
-  error('public/resume.pdf NOT FOUND — add your resume PDF to public/');
+const documents = [
+  siteConfig.resumeUrl,
+  ...certificates.map(c => c.documentUrl),
+  ...internships.flatMap(job => [job.certificateUrl, job.letterOfRecommendationUrl]),
+];
+for (const url of documents) {
+  if (!url?.startsWith('/documents/') || !fs.existsSync(path.join('public', url))) {
+    error('Missing document: ' + url);
+  } else {
+    ok(url);
+  }
 }
 
-// ---- 8. Image assets ----
-console.log('\n🖼️  Checking referenced images...');
 const imageRefs = [
-  ...projects.flatMap(p => [p.cardImage, ...(p.screenshots || [])].filter(Boolean).map(i => i!.src)),
-  ...certificates.flatMap(c => [c.image, c.fullImage].filter(Boolean).map(i => i!.src)),
-  ...events.flatMap(e => [e.poster, ...(e.photos || [])].filter(Boolean).map(i => i!.src)),
-  ...leadershipRoles.filter(l => l.logo).map(l => l.logo!),
-  '/assets/portrait.png',
-  '/assets/portrait.webp',
-  '/assets/learnpath-featured.png',
-];
+  ...projects.map(p => p.cardImage?.src),
+  ...certificates.map(c => c.image?.src),
+  ...leadershipRoles.map(l => l.logo),
+  ...internships.map(job => job.logo?.src),
+  '/assets/portrait-colour-480.webp',
+  '/assets/portrait-colour-960.webp',
+  '/hero-mask.svg', '/preview.png', '/logo.webp', '/register.svg', '/register-active.svg',
+].filter((src): src is string => !!src);
 
 const missingImages: string[] = [];
 imageRefs.forEach(src => {
