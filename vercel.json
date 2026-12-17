@@ -3,7 +3,9 @@
     {"source":"/resume.pdf","destination":"/documents/aswin-binu-resume.pdf","permanent":true}
   ],
   "rewrites": [
-    {"source":"/portfolio","destination":"/portfolio.html"},
+    {"source":"/aswin-binu","destination":"/index.html"},
+    {"source":"/portfolio","destination":"/index.html"},
+    {"source":"/portfolio.html","destination":"/index.html"},
     {"source":"/nebula.webp","destination":"/share-aswin-binu.png"},
     {"source":"/preview.png","destination":"/share-aswin-binu.png"}
   ]

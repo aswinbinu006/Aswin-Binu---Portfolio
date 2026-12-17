@@ -249,6 +249,34 @@ function Work() {
   );
 }
 
+function CopyPortfolioLink() {
+  const [notice, setNotice] = useState('');
+  const timer = useRef(0);
+  useEffect(() => () => window.clearTimeout(timer.current), []);
+
+  const copy = async () => {
+    const url = document.querySelector<HTMLLinkElement>('link[rel="canonical"]')?.href;
+    if (!url) return;
+    window.clearTimeout(timer.current);
+    try {
+      await navigator.clipboard.writeText(url);
+      setNotice('Link copied');
+      timer.current = window.setTimeout(() => setNotice(''), 2500);
+    } catch {
+      setNotice(url);
+    }
+  };
+
+  return (
+    <div className="copy-portfolio">
+      <button type="button" onClick={copy} aria-live="polite">
+        {notice === 'Link copied' ? notice : 'Copy portfolio link'}
+      </button>
+      {notice.startsWith('https:') && <p role="status">{notice}</p>}
+    </div>
+  );
+}
+
 function Contact() {
   const [status, setStatus] = useState('');
   const [isError, setIsError] = useState(false);
@@ -415,6 +443,7 @@ function Contact() {
         <a href={site.resumeUrl} target="_blank" rel="noreferrer">
           Resume
         </a>
+        <CopyPortfolioLink />
         <small>© {new Date().getFullYear()} {site.name}</small>
         <a href="#home">Back to top</a>
       </footer>

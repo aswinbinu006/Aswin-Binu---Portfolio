@@ -796,3 +796,6 @@ main :is(p a,.baseline a,#about a,.credential-links a,article a,.project-panel a
 @media(hover:hover) and (prefers-reduced-motion:no-preference){
   html:not([data-motion=limited]) .experience-list>article:hover>img{scale:1.07}
 }
+.copy-portfolio{min-width:9em;max-width:100%}
+.copy-portfolio button{color:var(--link)}
+.copy-portfolio p{user-select:all;font-size:16px}

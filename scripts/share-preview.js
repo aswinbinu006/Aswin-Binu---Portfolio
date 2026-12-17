@@ -15,11 +15,12 @@ for (const tag of ['og:image', 'og:image:secure_url', 'twitter:image']) {
   assert.equal(html.split('"' + tag + '"').length, 2);
   assert(html.includes('"' + tag + '" content="' + base + versioned + '"'));
 }
-assert(html.indexOf(base + versioned) < html.indexOf('portrait-colour'));
+// Keep the social card independent of portrait assets on every entry route.
+assert(!html.includes('portrait-colour'));
+const canonical = base + 'aswin-binu';
+assert(html.includes('rel="canonical" href="' + canonical + '"'));
+assert(html.includes('property="og:url" content="' + canonical + '"'));
+assert(html.includes('rel="image_src" href="' + base + versioned + '"'));
+assert.equal(hash, '6fec97e49273', 'Review the new sharing card before changing the approved image hash');
 copyFileSync('dist/' + file, 'dist/' + versioned);
 writeFileSync('dist/index.html', html);
-
-// Separate social identity for a fresh share, with the same app and canonical home.
-const home = 'property="og:url" content="' + base + '"';
-assert(html.includes(home));
-writeFileSync('dist/portfolio.html', html.replace(home, 'property="og:url" content="' + base + 'portfolio"'));
