@@ -310,7 +310,7 @@ export default function Portfolio() {
           <div className="baseline">
             <p>
               Computer Science student at SIT Nagpur
-              <br />I build <em>machine learning tools</em> and <em>web apps</em>.
+              <br /><em>{site.role}</em>
             </p>
             <a href="#projects" onMouseEnter={prepareDetails} onFocus={prepareDetails} onClick={prepareDetails}>
               View work
