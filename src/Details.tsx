@@ -283,7 +283,7 @@ function Contact() {
       <div className="split">
         <div>
           <h2>Get in touch</h2>
-          <p>I&rsquo;m open to internships and full-time roles in machine learning and full-stack development.</p>
+          <p>I&rsquo;m open to internships and full-time roles as a machine learning or full-stack developer.</p>
           <a href={'mailto:' + site.email}>{site.email}</a>
           <button type="button" onClick={handleCopy}>
             {copied ? 'Email copied' : 'Copy email'}

@@ -1,1 +1,8 @@
-{"redirects":[{"source":"/resume.pdf","destination":"/documents/aswin-binu-resume.pdf","permanent":true}]}
+{
+  "redirects": [
+    {"source":"/resume.pdf","destination":"/documents/aswin-binu-resume.pdf","permanent":true}
+  ],
+  "rewrites": [
+    {"source":"/preview.png","destination":"/share-aswin-binu.png"}
+  ]
+}

@@ -189,7 +189,7 @@ const imageRefs = [
   ...internships.map(job => job.logo?.src),
   '/assets/portrait-colour-480.webp',
   '/assets/portrait-colour-960.webp',
-  '/hero-mask.svg', '/preview.png', '/logo.webp', '/register.svg', '/register-active.svg',
+  '/hero-mask.svg', '/share-aswin-binu.png', '/logo.webp', '/register.svg', '/register-active.svg',
 ].filter((src): src is string => !!src);
 
 const missingImages: string[] = [];
