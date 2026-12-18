@@ -18,6 +18,7 @@
     {"source":"/resume.pdf","destination":"/documents/aswin-binu-resume.pdf","permanent":true}
   ],
   "rewrites": [
+    {"source":"/:section(about|projects|experience|publication|skills|certificates|contact)","destination":"/index.html"},
     {"source":"/aswin-binu","destination":"/index.html"},
     {"source":"/portfolio","destination":"/index.html"},
     {"source":"/portfolio.html","destination":"/index.html"},

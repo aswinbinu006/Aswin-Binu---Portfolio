@@ -1,3 +1,4 @@
+import { sectionPath, useSectionRoutes } from './hooks/useSectionRoutes';
 import { InteractiveGrid } from '@/components/ui/interactive-grid';
 import { useSmoothScroll } from './hooks/useSmoothScroll';
 import { useSpatialScroll } from './hooks/useSpatialScroll';
@@ -22,12 +23,7 @@ const links = {
 function Intro() {
   const [visible, setVisible] = useState(false);
   useEffect(() => {
-    const navigation = performance.getEntriesByType('navigation')[0] as
-      PerformanceNavigationTiming | undefined;
-    setVisible(
-      !matchMedia('(prefers-reduced-motion: reduce)').matches &&
-        (!location.hash || navigation?.type === 'reload'),
-    );
+    setVisible(location.pathname === '/' && !location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches);
   }, []);
   const [leaving, setLeaving] = useState(false);
 
@@ -104,6 +100,7 @@ export default function Portfolio() {
   useMotionBudget();
   useSpatialScroll();
   useSmoothScroll();
+  useSectionRoutes();
   const [menu, open] = useState(false);
   const trigger = useRef<HTMLButtonElement>(null);
   const mobileMenu = useRef<HTMLDialogElement>(null);
@@ -177,7 +174,7 @@ export default function Portfolio() {
         <a className="skip" href="#main-content">
           Skip to content
         </a>
-        <a href="#home" onClick={() => open(false)}>
+        <a href="/" onClick={() => open(false)}>
           <img className="logo" width="600" height="300" src={logo} alt="Aswin Binu home" />
         </a>
         <button
@@ -209,9 +206,9 @@ export default function Portfolio() {
             open(false);
           }}
         >
-          {menu && <a href="#home">Home</a>}
+          {menu && <a href="/">Home</a>}
           {Object.entries(links).map(([id, label]) => (
-            <a href={'#' + id} key={id}>
+            <a href={sectionPath(id)} key={id}>
               {label}
             </a>
           ))}
@@ -230,9 +227,9 @@ export default function Portfolio() {
             if (event.target instanceof Element && event.target.closest('a')) mobileMenu.current?.close();
           }}
         >
-          <a href="#home">Home</a>
+          <a href="/">Home</a>
           {Object.entries(links).map(([id, label]) => (
-            <a key={id} href={'#' + id}>
+            <a key={id} href={sectionPath(id)}>
               {id === 'projects' ? 'Projects' : label}
             </a>
           ))}
@@ -258,7 +255,7 @@ export default function Portfolio() {
           <h1>
             <span>Aswin</span> <span>Binu</span>
           </h1>
-          <a className="available" href="#contact">
+          <a className="available" href="/contact">
             Open to work
           </a>
           <div className="baseline">
@@ -267,7 +264,7 @@ export default function Portfolio() {
               {site.statusChip && <small>{site.statusChip}</small>}
             </p>
             <div className="hero-actions">
-              <a href="#projects">View work</a>
+              <a href="/projects">View work</a>
               <a href={site.resumeUrl}>Resume</a>
             </div>
           </div>
@@ -279,7 +276,7 @@ export default function Portfolio() {
             {site.aboutParagraphs.map((line) => (
               <p key={line}>{line}</p>
             ))}
-            <a href="#internships">View experience and academics</a>
+            <a href="/experience">View experience and academics</a>
           </div>
         </section>
         <Details />

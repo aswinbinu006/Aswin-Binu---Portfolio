@@ -17,7 +17,7 @@ for (const tag of ['og:image', 'og:image:secure_url', 'twitter:image']) {
 }
 // Keep the social card independent of portrait assets on every entry route.
 assert(!html.includes('portrait-colour'));
-const canonical = base + 'aswin-binu';
+const canonical = base;
 assert(html.includes('rel="canonical" href="' + canonical + '"'));
 assert(html.includes('property="og:url" content="' + canonical + '"'));
 assert(html.includes('rel="image_src" href="' + base + versioned + '"'));

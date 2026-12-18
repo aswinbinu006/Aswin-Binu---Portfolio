@@ -322,7 +322,7 @@ function Contact() {
         <small>
           © {new Date().getFullYear()} {site.name}
         </small>
-        <a href="#home">Back to top</a>
+        <a href="/">Back to top</a>
       </footer>
     </section>
   );
@@ -342,16 +342,7 @@ export default function Details() {
   const mobile = useMedia('(max-width: 760px)');
   const job = internships[0];
 
-  useEffect(() => {
-    const id = location.hash.slice(1);
-    if (!id) return;
-    const el = document.getElementById(id);
-    if (!el) return;
-    const top = el.getBoundingClientRect().top;
-    if (Math.abs(top) > 120) {
-      el.scrollIntoView();
-    }
-  }, []);
+
 
   const credential = (c: (typeof certificates)[number]) => (
     <details className="award" key={c.id}>
