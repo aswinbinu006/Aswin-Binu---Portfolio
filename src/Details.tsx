@@ -3,7 +3,7 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { projects, moreProjects } from './data/projects';
 import { internships } from './data/internships';
 import { leadershipRoles } from './data/leadership';
-import { academicRows, schoolRecords, universityRecord } from './data/academics';
+import { universityRecord } from './data/academics';
 import { skillGroups } from './data/skills';
 import { certificates } from './data/certificates';
 import { siteConfig as site } from './data/site';
@@ -335,57 +335,19 @@ export default function Details() {
         ))}
 
           <div className="academics-block">
-            <RecordGroup mobile={mobile} title="School results">
-            {!mobile && <h3>School</h3>}
-            <p>{schoolRecords['10th'].institution}, {schoolRecords['10th'].location}</p>
-            {(['10th', '12th'] as const).map(key => {
-              const rec = schoolRecords[key];
-              return (
-                <article className="result" key={key}>
-                  <h4>Class {parseInt(key, 10)} <small>{rec.year}</small></h4>
-                  <strong>{rec.overallScore}</strong>
-                  <p>{rec.board} · {rec.detailedScore}</p>
-                  <details className="academic-disclosure">
-                    <summary><span className="summary-label">Subject marks</span></summary>
-                    <table aria-label={'Class ' + parseInt(key, 10) + ' marks'}>
-                      <thead><tr><th scope="col">Subject</th><th scope="col">Marks</th><th scope="col">Grade</th></tr></thead>
-                      <tbody>{rec.subjects.map(sub => (
-                        <tr key={sub.subject}><th scope="row">{sub.subject}</th><td>{sub.marks}/{sub.max}</td><td>{sub.grade}</td></tr>
-                      ))}</tbody>
-                    </table>
-                  </details>
-                </article>
-              );
-            })}
-            </RecordGroup>
-          </div>
-
-          <div className="academics-block">
-            {!mobile && <h3>College</h3>}
-            {academicRows.filter(row => row.id === 'btech').map(r => (
-              <div key={r.id}>
-                <strong>{r.stage}</strong>
-                <p>{r.institution}, {r.location} ({r.year} {r.yearSub})</p>
-                <strong>{r.score} {r.scoreSub}</strong>
-              </div>
-            ))}
-            <RecordGroup mobile={mobile} title="Semester results">
-            {universityRecord.semesters.map(sem => (
-              <article className="result" key={sem.label}>
-                <h4>{sem.label.replace('Sem ', 'Semester ')}</h4>
-                <strong>{sem.sgpa != null ? sem.sgpa.toFixed(2) + ' SGPA' : sem.status}</strong>
-                <details className="academic-disclosure">
-                  <summary><span className="summary-label">{sem.status ? 'Enrolled subjects' : 'Subjects · ' + sem.credits + ' credits'}</span></summary>
-                  <table aria-label={sem.label + ' results'}>
-                    <thead><tr><th scope="col">Subject</th><th scope="col">{sem.status ? 'Status' : 'Grade'}</th><th scope="col">Credits</th></tr></thead>
-                    <tbody>{sem.subjects.map(sub => (
-                      <tr key={sub.name}><th scope="row">{sub.name}</th><td>{sub.grade}</td><td>{sub.credits}</td></tr>
-                    ))}</tbody>
-                  </table>
-                </details>
-              </article>
-            ))}
-            </RecordGroup>
+            <h3>B.Tech CSE (AI &amp; ML)</h3>
+            <p>SIT Nagpur · 2024–2028 (Expected)</p>
+            <strong>CGPA 7.58/10 through Sem IV</strong>
+            <details className="academic-disclosure">
+              <summary><span className="summary-label">Semester results and school marks</span></summary>
+              <table aria-label="Semester results"><thead><tr><th scope="col">Semester</th><th scope="col">SGPA</th></tr></thead>
+                <tbody>{universityRecord.semesters.filter(s => s.sgpa != null).map(s =>
+                  <tr key={s.label}><th scope="row">{s.label}</th><td>{s.sgpa?.toFixed(2)}</td></tr>)}</tbody>
+              </table>
+              <table aria-label="School results"><thead><tr><th scope="col">School</th><th scope="col">Marks</th></tr></thead>
+                <tbody><tr><th scope="row">Class X</th><td>90.4%</td></tr><tr><th scope="row">Class XII</th><td>76%</td></tr></tbody>
+              </table>
+            </details>
           </div>
         </div>
       </section>
