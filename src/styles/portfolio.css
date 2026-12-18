@@ -820,3 +820,12 @@ main :is(p a,.baseline a,#about a,.credential-links a,article a,.project-panel a
 .case-grid li+li,.experience-list li+li{margin-top:8px}
 #projects details{margin-top:30px}
 @media(max-width:760px){.case-grid,.extras{grid-template-columns:minmax(0,1fr)}}
+
+#credentials details{background:#090909;border-bottom:1px solid #343434}
+.award summary{display:flex;justify-content:space-between;gap:16px;align-items:center;padding:20px 0}
+.award small{display:block;margin-top:8px;color:#ccc}
+.preview-label{color:var(--link)}
+.award[open]>summary .preview-label{font-size:0}
+.award[open]>summary .preview-label::before{content:'Hide';font-size:1rem}
+.award .reveal-frame{width:min(100%,760px);display:block;margin:auto}
+.award .credential-links{justify-content:center;flex-wrap:wrap;padding:12px 0}

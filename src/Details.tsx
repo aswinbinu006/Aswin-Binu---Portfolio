@@ -271,8 +271,6 @@ function RecordGroup({ mobile, title, children }: {mobile: boolean; title: strin
 
 export default function Details() {
   const mobile = useMedia('(max-width: 760px)');
-  const [expanded, setExpanded] = useState(false);
-  const [selected, setSelected] = useState(certificates[0]);
   const job = internships[0];
 
   useEffect(() => {
@@ -286,31 +284,15 @@ export default function Details() {
     }
   }, []);
 
-  const localCertDoc = selected.documentUrl;
-  const externalCertUrl =
-    selected.credentialUrl && !selected.credentialUrl.startsWith('/') ? selected.credentialUrl : undefined;
-
-  const preview = (
-          <div id="certificate-preview" className="credential-preview" key={selected.id}>
-            {selected.image && <ColourRevealImage src={selected.image.src} alt={selected.image.alt || selected.title} />}
-            <div className="credential-meta">
-              {selected.credentialId && selected.credentialId !== 'verify.onwingspan.com' && (
-                <small>Credential ID: {selected.credentialId}</small>
-              )}
-              <div className="credential-links">
-                {localCertDoc && (
-                  <a href={localCertDoc} target="_blank" rel="noreferrer">
-                    View certificate
-                  </a>
-                )}
-                {externalCertUrl && (
-                  <a href={externalCertUrl} target="_blank" rel="noreferrer">
-                    Verify credential
-                  </a>
-                )}
-              </div>
-            </div>
-          </div>
+  const credential = (c: typeof certificates[number]) => (
+    <details className="award" key={c.id}>
+      <summary><span>{c.title}<small>{c.issuer} · {c.issueDate}</small></span><span className="preview-label">Preview</span></summary>
+      {c.image && <ColourRevealImage src={c.image.src} alt={c.title + ' certificate'} />}
+      <div className="credential-links">
+        <a href={c.documentUrl} target="_blank" rel="noreferrer">View certificate</a>
+        {c.credentialUrl?.startsWith('https://') && <a href={c.credentialUrl} target="_blank" rel="noreferrer">Verify credential</a>}
+      </div>
+    </details>
   );
   return (
     <>
@@ -435,44 +417,8 @@ export default function Details() {
 
       <section id="credentials">
         <h2>Certificates</h2>
-        <div className="split">
-          <div>
-            {certificates.map((c) => (
-              <div className="credential" key={c.id}>
-                <div>
-                  {c.title}
-                  <small>
-                    {c.issuer} · {c.issueDate}
-                  </small>
-                </div>
-                <button
-                  type="button"
-                  aria-label={(mobile && expanded && selected.id === c.id ? 'Hide ' : 'Preview ') + c.title}
-                  aria-pressed={mobile ? undefined : selected.id === c.id}
-                  aria-expanded={mobile ? expanded && selected.id === c.id : undefined}
-                  onClick={event => {
-                    const row = event.currentTarget.closest('.credential');
-                    const opening = !expanded || selected.id !== c.id;
-                    setSelected(c);
-                    if (!mobile) return;
-                    setExpanded(opening);
-                    if (opening) requestAnimationFrame(() => {
-                      if (!row) return;
-                      const bounds = row.getBoundingClientRect();
-                      if (bounds.top < 80 || bounds.bottom > innerHeight) {
-                        row.scrollIntoView({block: 'start', behavior: 'instant'});
-                      }
-                    });
-                  }}
-                >
-                  {mobile ? expanded && selected.id === c.id ? 'Hide' : 'Preview' : selected.id === c.id ? 'Selected' : 'Preview'}
-                </button>
-                {mobile && expanded && selected.id === c.id && preview}
-              </div>
-            ))}
-          </div>
-          {!mobile && preview}
-        </div>
+        {certificates.slice(0,3).map(credential)}
+        <details><summary>Other certificates</summary>{certificates.slice(3).map(credential)}</details>
       </section>
 
       <Contact />
