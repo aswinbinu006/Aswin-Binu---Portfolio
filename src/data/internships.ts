@@ -11,18 +11,17 @@ export const internships: Internship[] = [
     location: 'Remote · India',
     teamSize: 'AI/ML Team (Intern ID: MT4116)',
     isCurrent: false,
-    shortDescription:
-      'Completed a 1-month ML internship at Maincrafts Technology, building and validating regression and classification models in Python and Scikit-learn. Covered feature engineering, hyperparameter tuning, and handling imbalanced data, with each project documented in a reproducible notebook and report.',
+    shortDescription: 'California Housing regression pipeline',
     bullets: [
-      'Built and validated supervised regression and classification models in Python using Scikit-learn.',
-      'Covered end-to-end feature engineering, exploratory data analysis, and hyperparameter tuning to optimize model accuracy and generalizability.',
-      'Handled imbalanced datasets using advanced resampling and stratified validation strategies.',
-      'Documented each project and experimental pipeline in a clean, reproducible Jupyter notebook and detailed technical report.',
-      'Earned an official Certificate of Completion and a formal Letter of Recommendation commending strong technical understanding, structured problem solving, and analytical rigor.',
+      'Built a California Housing regression pipeline with 20,640 samples, 8 features and an 80:20 split.',
+      'Linear Regression baseline: MAE 0.5332, RMSE 0.7456, R² 0.5758.',
+      'Compared Linear Regression, Ridge and Decision Tree with scaling, cross-validation and GridSearchCV.',
+      'Selected Ridge for validation stability and interpretability.',
+      'Serialized the model with Joblib and documented the reproducible workflow.',
+      // TODO(Aswin) Supply tuned Ridge MAE, RMSE and R² or confirm none.
     ],
-    technologies: ['Python', 'Scikit-learn', 'Machine Learning', 'Data Preprocessing', 'Feature Engineering', 'Jupyter Notebooks', 'Hyperparameter Tuning'],
-    outcome:
-      'Delivered fully validated ML models with reproducible notebooks and reports, earning an official Letter of Recommendation and Certificate of Completion.',
+    technologies: ['Scikit-learn', 'Joblib'],
+    outcome: 'Selected Ridge for validation stability and interpretability.',
     certificateUrl: '/documents/maincrafts-internship-certificate.pdf',
     letterOfRecommendationUrl: '/documents/maincrafts-letter-of-recommendation.pdf',
     companyWebsiteUrl: 'https://maincrafts.com',

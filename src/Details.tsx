@@ -330,10 +330,7 @@ export default function Details() {
             <h3>{job.role}</h3>
             <span className="organization">{job.company}</span>
             <RecordGroup mobile={mobile} title="Internship details">
-            <p>
-              I built and validated regression and classification models and documented the experiments in Jupyter
-              notebooks.
-            </p>
+            <ul>{job.bullets?.map(point => <li key={point}>{point}</li>)}</ul>
             <a href={job.certificateUrl} target="_blank" rel="noreferrer">
               Internship certificate
             </a>
@@ -342,7 +339,7 @@ export default function Details() {
             </a>
             </RecordGroup>
           </div>
-          <small>{job.period}</small>
+          <small>{job.period} · {job.workMode}</small>
         </article>
         {leadershipRoles.map((r) => (
           <article key={r.id}>
