@@ -128,7 +128,7 @@ export interface SiteConfig {
   role: string;
   statusChip: string;
   tagline: string;
-  aboutParagraphs: [string, string];
+  aboutParagraphs: string[];
   educationFact: string;
   focusFact: string;
   locationFact?: string;

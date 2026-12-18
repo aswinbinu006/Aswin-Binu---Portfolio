@@ -9,14 +9,8 @@ import { certificates } from './data/certificates';
 import { siteConfig as site } from './data/site';
 
 function Skill({ name }: { name: string }) {
-  const aliases: Record<string, string> = {
-    'C++': 'cplusplus',
-    HTML: 'html5',
-    CSS: 'css3',
-    'Tailwind CSS': 'tailwindcss',
-  };
-  const id = aliases[name] || name.toLowerCase().replace(/[. -]/g, '');
-  const hasMark = !['xgboost', 'openai', 'recharts'].includes(id);
+  const id = name.toLowerCase().replace(/[. -]/g, '');
+  const hasMark = ['python','typescript','javascript','scikitlearn','pandas','numpy','react','postgresql','firebase','docker','git','github','vercel'].includes(id);
   return (
     <span tabIndex={0}>
       {hasMark && <img alt="" loading="lazy" decoding="async" width="25" height="25" src={'/assets/tech/' + id + '.svg'} />}
