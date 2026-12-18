@@ -1,187 +1,147 @@
-import { Project } from './types';
-
-export const projects: Project[] = [
+interface WorkLink {
+  id:string
+  title:string
+  githubUrl:string
+  liveUrl?:string
+  cardImage?:{src:string,alt:string}
+}
+interface CaseStudy extends WorkLink {
+  summary:string
+  problem:string
+  stack:string[]
+  points:string[]
+  outcome:string
+}
+// TODO(Aswin) Supply outcome for each of the four projects.
+// TODO(Aswin) Supply FinSight and VendorLens demo URLs if deployed.
+export const projects: CaseStudy[] = [
   {
-    id: "careerpilot",
-    title: "CareerPilot",
-    summary: "AI-based career guidance platform for Class 12 students evaluating board marks, NIRF rankings, and college cutoffs.",
-    tags: ["React", "TypeScript", "Tailwind CSS", "Vite", "AI Advisory"],
-    cardImage: {
-      src: "/assets/careerpilot-live.png",
-      alt: "CareerPilot Live Platform Showcase",
+    "id": "careerpilot",
+    "title": "CareerPilot AI",
+    "cardImage": {
+      "src": "/assets/careerpilot-live.png",
+      "alt": "CareerPilot Live Platform Showcase"
     },
-    featured: true,
-    role: "Creator & Lead Developer",
-    contribution: "Designed and implemented the complete career advisory platform from scratch, including multi-stream guidance pipelines, NIRF ranking and exam cutoff analysis engines, responsive UI with modern typography and animations, and production deployment on Vercel.",
-    year: "2026",
-    duration: "3 months",
-    description: "CareerPilot is a free, deliberate, human-centric academic advisory architecture for Class 12 graduates across PCM, PCB, Commerce, and Arts. Grounded in NIRF rankings, NTA exam cutoffs (JEE Main, NEET, CUET), and family tuition budgets, it provides personalized career trajectories and verified college recommendations.",
-    highlights: [
-      {
-        title: "Multi-Stream Guidance Architecture",
-        description: "Intelligent assessment engine tailored for Class 12 graduates across PCM, PCB, Commerce, and Arts.",
-      },
-      {
-        title: "Verified NIRF & Cutoff Data",
-        description: "Recommends real colleges grounded in official NIRF rankings, NTA exam cutoffs, and family tuition constraints.",
-      },
-      {
-        title: "Actionable Career Roadmaps",
-        description: "Delivers step-by-step career trajectories, emerging specialization avenues, and scholarship opportunities.",
-      },
+    "githubUrl": "https://github.com/aswinbinu006/CareerPilot",
+    "liveUrl": "https://careerpilot-006.vercel.app/",
+    "summary": "Multi-agent career guidance for Class XII students: aptitude assessment, college recommendations, four-year academic roadmaps.",
+    "problem": "How can students connect aptitude results to a four-year college plan?",
+    "stack": [
+      "Python",
+      "LangGraph",
+      "MCP",
+      "Groq",
+      "Tavily",
+      "FastAPI",
+      "React",
+      "SQLite"
     ],
-    liveUrl: "https://careerpilot-006.vercel.app/",
-    githubUrl: "https://github.com/aswinbinu006/CareerPilot",
-    verification: "verified",
+    "points": [
+      "Four specialized agents (Planner, Aptitude, Pathway, Guidance) coordinated via LangGraph with shared blackboard state.",
+      "Conditional routing, 0.65 confidence threshold, bounded retries.",
+      "Custom MCP server exposing college/exam/scholarship search with Tavily and offline fallback; JWT auth, persistent SQLite session memory."
+    ],
+    "outcome": ""
   },
   {
-    id: "learnpath-ai",
-    title: "LearnPath AI",
-    summary: "Personalized intelligent learning roadmap and real-time AI mentorship platform.",
-    tags: ["React", "Python", "LLM", "Render"],
-    cardImage: {
-      src: "/assets/learnpath-live.png",
-      alt: "LearnPath AI Live Platform Showcase",
+    "id": "learnpath-ai",
+    "title": "LearnPath AI",
+    "cardImage": {
+      "src": "/assets/learnpath-live.png",
+      "alt": "LearnPath AI Live Platform Showcase"
     },
-    featured: false,
-    role: "AI / Full Stack Developer",
-    contribution: "Architected adaptive curriculum generation algorithms, real-time AI mentorship conversational interface, concept diagnostic modules, and visual milestone tracking dashboards.",
-    year: "2026",
-    duration: "4 months",
-    description: "LearnPath AI is an adaptive educational platform that generates personalized learning roadmaps and provides real-time AI mentorship for mastering software engineering skills, assessing knowledge gaps, and tracking mastery.",
-    highlights: [
-      {
-        title: "Adaptive Roadmaps",
-        description: "Dynamic curriculum generation tuned to individual assessment pacing and learning goals",
-      },
-      {
-        title: "Real-Time AI Mentorship",
-        description: "Interactive conversational guidance for clarifying difficult conceptual hurdles and debugging code",
-      },
-      {
-        title: "Progress & Mastery Analytics",
-        description: "Visual streak, topic mastery, and milestone tracking dashboard",
-      },
+    "githubUrl": "https://github.com/aswinbinu006/LearnPath-AI-",
+    "liveUrl": "https://learnpath-ai-xhdw.onrender.com/",
+    "summary": "Adaptive developer learning: roadmaps, competency assessments, progress tracking, AI coding mentor.",
+    "problem": "How can a learning path adapt to demonstrated competency?",
+    "stack": [
+      "TypeScript",
+      "React",
+      "Node.js",
+      "Express",
+      "PostgreSQL",
+      "Prisma",
+      "Groq",
+      "Gemini"
     ],
-    liveUrl: "https://learnpath-ai-xhdw.onrender.com/",
-    githubUrl: "https://github.com/aswinbinu006/LearnPath-AI-",
-    verification: "verified",
+    "points": [
+      "Competency checkpoints and action-gated streaks.",
+      "Context-aware coding assistance with dual-provider LLM fallback (Groq + Gemini).",
+      "REST APIs, JWT, role-based access, PostgreSQL via Prisma."
+    ],
+    "outcome": ""
   },
   {
-    id: "finsight-ai",
-    title: "FinSight AI",
-    cardImage: { src: "/assets/project-finsight.png", alt: "FinSight AI project preview" },
-    summary: "Financial analysis application with XGBoost behavioral scoring, subscription waste tracking, and cash flow forecasting.",
-    tags: ["React 19", "FastAPI", "Python", "XGBoost", "Firebase", "Gemini AI"],
-    featured: false,
-    role: "Full Stack & AI Developer",
-    contribution: "Architected the full-stack financial analysis platform using React 19 and Python FastAPI: trained XGBoost health scoring models, implemented Gemini AI financial advisors, built transaction classification pipelines, and configured Firebase authentication with real-time Firestore sync.",
-    year: "2026",
-    duration: "3 months",
-    description: "FinSight AI is a financial analysis application. Built with a React 19 frontend and Python FastAPI backend, it provides behavioral financial profiling, ML-driven financial health score prediction (XGBoost), subscription waste identification, wealth simulation, and real-time Firebase sync with offline fallback scoring.",
-    highlights: [
-      {
-        title: "Behavioral Profiling & ML Health Score",
-        description: "10-question behavioral assessment analyzed by trained XGBoost models to calculate predictive financial health scores with offline fallback.",
-      },
-      {
-        title: "Subscription Waste & Cash Flow Analysis",
-        description: "Automated recurring charge detection, bill forecasting, spending velocity alerts, and subscription leak reduction.",
-      },
-      {
-        title: "Goal Success Probability Modeling",
-        description: "Wealth accumulation simulator powered by Gemini AI and Monte Carlo trajectory projections with real-time Firestore sync.",
-      },
+    "id": "finsight-ai",
+    "title": "FinSight AI",
+    "cardImage": {
+      "src": "/assets/project-finsight.png",
+      "alt": "FinSight AI project preview"
+    },
+    "githubUrl": "https://github.com/aswinbinu006/FinSight-AI",
+    "summary": "Financial health analysis and goal planning.",
+    "problem": "How do subscriptions and spending habits affect financial goals?",
+    "stack": [
+      "Python",
+      "FastAPI",
+      "XGBoost",
+      "Gemini",
+      "React",
+      "Firebase"
     ],
-    githubUrl: "https://github.com/aswinbinu006/FinSight-AI",
-    verification: "verified",
+    "points": [
+      "10-question behavioral profiling, ML health scoring, subscription analysis, goal-success estimation.",
+      "XGBoost predictions combined with Gemini-generated insights via FastAPI.",
+      "Firebase sync with offline fallback."
+    ],
+    "outcome": ""
   },
   {
-    id: "prashikshan",
-    title: "Prashikshan",
-    cardImage: { src: "/assets/project-prashikshan.png", alt: "Prashikshan project preview" },
-    summary: "AI-powered internship management platform for the Indian educational ecosystem connecting students, colleges, and companies with verified APAAR/ABC IDs.",
-    tags: ["React 18", "Node.js", "Express", "MongoDB", "NLP", "Socket.io"],
-    featured: false,
-    role: "Full Stack Engineer",
-    contribution: "Engineered full-stack portals across four user roles (Student, Company, Faculty, Admin): integrated APAAR/ABC ID verification, built NLP-based resume scoring algorithms with explainable breakdowns, designed NEP credit conversion workflows, and integrated real-time video/chat communication.",
-    year: "2025",
-    duration: "3 months",
-    description: "Prashikshan is an AI-powered internship management platform engineered specifically for the Indian education system. It connects students, companies, and faculty through verified APAAR/ABC IDs, automates internship matching with NLP resume scoring and skill gap analysis, maps hours to NEP academic credits, and offers real-time video/chat communication.",
-    highlights: [
-      {
-        title: "APAAR/ABC & NEP Credit Mapping",
-        description: "Cryptographic student identity validation preventing fraudulent credentials and converting completed internships into verified NEP academic credits.",
-      },
-      {
-        title: "AI Resume Scoring & Skill Gap Analysis",
-        description: "NLP-powered resume parsing (spaCy, TF-IDF, BERT) providing explainable candidate match percentages and personalized course recommendations for missing skills.",
-      },
-      {
-        title: "Multi-Role Dashboards & Real-Time Comms",
-        description: "Dedicated interfaces for Students, Corporate Recruiters, Faculty Mentors, and Admins with in-platform messaging, video interviews, and digital certificate issuance.",
-      },
+    "id": "vendorlens",
+    "title": "VendorLens",
+    "githubUrl": "https://github.com/aswinbinu006/VendorLens",
+    "summary": "Pharmaceutical supplier risk monitoring.",
+    "problem": "How can teams assess supplier risk without overreacting to unverified news?",
+    "stack": [
+      "Fuzzy Logic",
+      "openFDA API",
+      "Docker"
     ],
-    githubUrl: "https://github.com/aswinbinu006/Prashikshan",
-    verification: "verified",
+    "points": [
+      "Scheduled ingestion of regulatory recalls and public news with supplier matching.",
+      "Explainable fuzzy-logic risk score 0–100 across low/medium/high/critical.",
+      "Human-in-the-loop verification, alerts, audit trails, and a safeguard so unverified news alone cannot escalate risk beyond medium."
+    ],
+    "outcome": ""
+  }
+];
+export const moreProjects: WorkLink[] = [
+  {
+    "id": "smartscholars",
+    "title": "SmartScholars",
+    "cardImage": {
+      "src": "/assets/project-smartscholars.png",
+      "alt": "SmartScholars project preview"
+    },
+    "githubUrl": "https://github.com/aswinbinu006/SmartScholars",
+    "liveUrl": "https://smart-scholars.vercel.app"
   },
   {
-    id: "civicsetu",
-    title: "CivicSetu",
-    cardImage: { src: "/assets/project-civicsetu.png", alt: "CivicSetu project preview" },
-    summary: "Smart civic issue reporting and municipal management system bridging citizens and urban authorities with geotagged incident tracking.",
-    tags: ["Flutter", "React 18", "Firebase", "Leaflet", "GPS Geolocation", "Node.js"],
-    featured: false,
-    role: "Full Stack & Mobile Developer",
-    contribution: "Developed the citizen Flutter mobile application and administrative React web portal: engineered geotagged photo reporting with GPS coordinates, duplicate issue detection within a 20m radius, interactive Leaflet mapping, and department resolution workflows.",
-    year: "2025",
-    duration: "2.5 months",
-    description: "CivicSetu is a smart civic issue reporting and municipal management system. It bridges the gap between citizens and municipal authorities through a mobile Flutter app for citizens and a React web portal for administrators and municipal departments, ensuring authenticated grievance verification and transparent public resolution lifecycles.",
-    highlights: [
-      {
-        title: "Geotagged Incident Reporting",
-        description: "Citizens report infrastructural issues with OTP phone authentication, automatic GPS coordinate logging, address verification, and 2-3 camera photo uploads.",
-      },
-      {
-        title: "20m Proximity Duplicate Filter",
-        description: "Spatial proximity algorithm preventing redundant civic grievance tickets within a 20-meter radius, optimizing municipal triage efficiency.",
-      },
-      {
-        title: "Interactive Leaflet Admin & Department Portals",
-        description: "Citywide GIS dashboard with color-coded markers, automated ward engineer routing, workload queues, and before-and-after photo verification audits.",
-      },
-    ],
-    githubUrl: "https://github.com/aswinbinu006/CivicSetu",
-    verification: "verified",
+    "id": "civicsetu",
+    "title": "CivicSetu",
+    "cardImage": {
+      "src": "/assets/project-civicsetu.png",
+      "alt": "CivicSetu project preview"
+    },
+    "githubUrl": "https://github.com/aswinbinu006/CivicSetu"
   },
   {
-    id: "smartscholars",
-    title: "SmartScholars",
-    cardImage: { src: "/assets/project-smartscholars.png", alt: "SmartScholars project preview" },
-    summary: "Predictive student academic performance and early intervention system using machine learning ensemble regression models.",
-    tags: ["Python", "Flask", "Scikit-learn", "XGBoost", "Random Forest", "Pandas"],
-    featured: false,
-    role: "Machine Learning & Full Stack Developer",
-    contribution: "Developed the predictive machine learning engine and Flask web interface: designed multi-factor student performance pipelines, benchmarked Random Forest, XGBoost, and SVR regressors, and engineered proactive early warning indicators for educators.",
-    year: "2024",
-    duration: "3 months",
-    description: "SmartScholars is a predictive machine learning platform and Flask web application that evaluates multi-dimensional academic indicators (CA performance, previous GPA, attendance, marks consistency, poor courses count, and study hours) to forecast student performance and trigger early academic intervention before midterms.",
-    highlights: [
-      {
-        title: "Multi-Factor Performance Predictor",
-        description: "Evaluates CA marks, past GPA, attendance percentage, consistency indices, and study hours using a trained SmartScholarsPredictor pipeline.",
-      },
-      {
-        title: "Ensemble ML Regressors",
-        description: "Benchmarks and deploys Random Forest, XGBoost, and Support Vector Regression (SVR) pipelines with Scikit-learn and polynomial feature preprocessing.",
-      },
-      {
-        title: "Early Academic Risk Alerts",
-        description: "Surfaces proactive intervention flags and student diagnostic reports, allowing faculty mentors to deliver targeted remediation before exam cycles.",
-      },
-    ],
-    liveUrl: "https://smart-scholars.vercel.app",
-    githubUrl: "https://github.com/aswinbinu006/SmartScholars",
-    verification: "verified",
-  },
+    "id": "prashikshan",
+    "title": "Prashikshan",
+    "cardImage": {
+      "src": "/assets/project-prashikshan.png",
+      "alt": "Prashikshan project preview"
+    },
+    "githubUrl": "https://github.com/aswinbinu006/Prashikshan"
+  }
 ];

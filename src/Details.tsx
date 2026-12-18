@@ -1,44 +1,12 @@
 import { ColourRevealImage } from './components/ui/ColourRevealImage';
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { projects } from './data/projects';
+import { projects, moreProjects } from './data/projects';
 import { internships } from './data/internships';
 import { leadershipRoles } from './data/leadership';
 import { academicRows, schoolRecords, universityRecord } from './data/academics';
 import { skillGroups } from './data/skills';
 import { certificates } from './data/certificates';
 import { siteConfig as site } from './data/site';
-
-const projectOrder = ['careerpilot', 'learnpath-ai', 'smartscholars', 'finsight-ai', 'civicsetu', 'prashikshan'];
-
-const caseNotes: Record<string, [string, string]> = {
-  careerpilot: [
-    'Class 12 students can compare colleges against their marks, entrance scores and budget.',
-    'I built the recommendation logic using exam cutoffs and NIRF rankings, then deployed the app on Vercel.',
-  ],
-  'learnpath-ai': [
-    'Students get a study plan that changes as they learn.',
-    'I built the skill assessments, adaptive roadmap and AI tutor, with milestones to track progress.',
-  ],
-  smartscholars: [
-    'Teachers can spot students who may need support before final exams.',
-    'I compared three regression models and built a Flask app to flag academic risk.',
-  ],
-  'finsight-ai': [
-    'People can track recurring costs and see how spending affects future cash flow.',
-    'I trained the financial health model and built the transaction classifier and forecasting dashboard.',
-  ],
-  civicsetu: [
-    'Residents can report local issues with a photo and a map location.',
-    'I built the mobile reporting flow and municipal dashboard, with duplicate detection within 20 metres.',
-  ],
-  prashikshan: [
-    'Students, colleges and employers manage internships in one place.',
-    'I built four role-specific portals with student ID checks, résumé scoring and academic credit mapping.',
-  ],
-};
-function getProjectImage(project: (typeof projects)[number]) {
-  return project.cardImage?.src || '/assets/project-' + project.id.replace('-ai', '') + '.png';
-}
 
 function Skill({ name }: { name: string }) {
   const aliases: Record<string, string> = {
@@ -68,185 +36,31 @@ function useMedia(condition: string) {
   return enabled;
 }
 function Work() {
-  const orderedProjects = useMemo(
-    () =>
-      [...projects].sort((a, b) => {
-        const ia = projectOrder.indexOf(a.id);
-        const ib = projectOrder.indexOf(b.id);
-        return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
-      }),
-    []
-  );
-
-  const [active, setActive] = useState(0);
-  const scrollLinked = useMedia('(prefers-reduced-motion: no-preference) and (min-width: 761px) and (min-height: 720px)');
-  const trackRef = useRef<HTMLElement>(null);
-  const destination = useRef<number | null>(null);
-
-  const project = orderedProjects[active];
-  const url = project.liveUrl || project.githubUrl;
-  const imgSrc = getProjectImage(project);
-  const previousImage = useRef(imgSrc);
-  const outgoing = previousImage.current;
-  useEffect(() => {
-    previousImage.current = imgSrc;
-  }, [imgSrc]);
-
-  // Reversible scroll-linked project switching on desktop when motion is active.
-  useEffect(() => {
-    if (!scrollLinked) return;
-    let raf = 0;
-    const syncFromScroll = () => {
-      raf = 0;
-      if (destination.current !== null && Math.abs(window.scrollY - destination.current) > 2) return;
-      destination.current = null;
-      const track = trackRef.current;
-      if (!track) return;
-      const rect = track.getBoundingClientRect();
-      const total = track.offsetHeight - (track.firstElementChild?.clientHeight || window.innerHeight);
-      if (total <= 40) return;
-      const scrolled = -rect.top;
-      if (scrolled < -window.innerHeight || scrolled > total + window.innerHeight) return;
-      const progress = Math.min(0.9999, Math.max(0, scrolled / total));
-      const nextIndex = Math.floor(progress * orderedProjects.length);
-      track.style.setProperty('--progress', String(progress));
-      const fraction = progress * orderedProjects.length - nextIndex;
-      track.style.setProperty('--turn', String(Math.sin(2 * Math.PI * fraction)));
-      setActive((prev) => (prev === nextIndex ? prev : nextIndex));
-    };
-    const onScroll = () => {
-      if (!raf) raf = requestAnimationFrame(syncFromScroll);
-    };
-    const unlock = () => {
-      destination.current = null;
-      onScroll();
-    };
-    window.addEventListener('wheel', unlock, {passive:true});
-    window.addEventListener('touchstart', unlock, {passive:true});
-    window.addEventListener('keydown', unlock);
-    window.addEventListener('scrollend', unlock);
-    window.addEventListener('resize', unlock);
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
-    return () => {
-      cancelAnimationFrame(raf);
-      destination.current = null;
-      window.removeEventListener('wheel', unlock);
-      window.removeEventListener('touchstart', unlock);
-      window.removeEventListener('keydown', unlock);
-      window.removeEventListener('scrollend', unlock);
-      window.removeEventListener('resize', unlock);
-      window.removeEventListener('scroll', onScroll);
-    };
-  }, [scrollLinked, orderedProjects.length]);
-
-  // Idle prefetch of the next project preview when data saving is off.
-  useEffect(() => {
-    const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
-    if (conn?.saveData) return;
-    const nextProject = orderedProjects[(active + 1) % orderedProjects.length];
-    const nextSrc = getProjectImage(nextProject);
-    const prefetch = () => {
-      const img = new Image();
-      img.src = nextSrc;
-    };
-    if (typeof window.requestIdleCallback === 'function') {
-      const id = window.requestIdleCallback(prefetch, { timeout: 1500 });
-      return () => window.cancelIdleCallback(id);
-    }
-    const t = globalThis.setTimeout(prefetch, 400);
-    return () => globalThis.clearTimeout(t);
-  }, [active, orderedProjects]);
-
-  const selectProject = (index: number) => {
-    const clamped = Math.max(0, Math.min(orderedProjects.length - 1, index));
-    setActive(clamped);
-    if (matchMedia("(max-width:760px)").matches && trackRef.current) {
-      const panel = trackRef.current.querySelector(".project-panel");
-      if (panel && panel.getBoundingClientRect().top < 76) {
-        requestAnimationFrame(() => trackRef.current?.querySelector(".project-panel")?.scrollIntoView({block:"start"}));
-      }
-    }
-    if (!scrollLinked || !trackRef.current) return;
-    const track = trackRef.current;
-    const total = track.offsetHeight - (track.firstElementChild?.clientHeight || window.innerHeight);
-    if (total <= 40) return;
-    const trackTop = window.scrollY + track.getBoundingClientRect().top;
-    const targetY = trackTop + ((clamped + 0.5) / orderedProjects.length) * total;
-    destination.current = Math.round(targetY);
-    track.style.setProperty('--turn', '0');
-    window.scrollTo({ top: targetY, behavior: document.documentElement.dataset.motion === 'limited' ? 'instant' : 'smooth' });
-  };
-
-  return (
-    <section id="projects" ref={trackRef} className={scrollLinked ? 'scroll-linked' : ''}>
-      <div className="projects-stage">
-        <h2>Projects</h2>
-        <div className="work-layout">
-          <div className="selector-tabs" role="group" aria-label="Select project">
-            {orderedProjects.map((item, i) => (
-              <button key={item.id} type="button" aria-pressed={active === i} onClick={() => selectProject(i)}>
-                <span>{item.title}</span><small>{item.year}</small>
-              </button>
-            ))}
-          </div>
-        <div className="split project-panel" key={project.id}>
-          <div className="project-preview">
-            <a
-              href={url}
-              target="_blank"
-              rel="noreferrer"
-              aria-label={project.title + (project.liveUrl ? ' website (opens in a new tab)' : ' on GitHub (opens in a new tab)')}
-            >
-              {outgoing !== imgSrc && <img className="outgoing" src={outgoing} alt="" aria-hidden="true" />}
-              <ColourRevealImage linked src={imgSrc} alt={project.cardImage?.alt || `${project.title} preview`} />
-            </a>
-            <small className="media-caption">
-              {project.liveUrl ? 'Live site · Opens in a new tab' : 'GitHub · Opens in a new tab'}
-            </small>
-          </div>
-          <div>
-            <h3>{project.title}</h3>
-            <p>{caseNotes[project.id]?.[0] ?? project.summary}</p>
-            <p>{caseNotes[project.id]?.[1] ?? project.contribution}</p>
-            <dl className="project-facts">
-              <dt>Role</dt><dd>{project.role}</dd>
-              <dt>Stack</dt><dd>{project.tags.join(', ')}</dd>
-            </dl>
-            {project.liveUrl && (
-              <a href={project.liveUrl} target="_blank" rel="noreferrer">
-                Visit site
-              </a>
-            )}
-            <a href={project.githubUrl} target="_blank" rel="noreferrer">
-              GitHub
-            </a>
-          </div>
+  return <section id="projects">
+    <h2>Projects</h2>
+    <div className="case-grid">
+      {projects.map(p => <article key={p.id}>
+        <h3>{p.title}</h3>
+        <p>{p.summary}</p>
+        {p.cardImage && <a href={p.liveUrl || p.githubUrl}><img loading="lazy" decoding="async" src={p.cardImage.src} alt={p.cardImage.alt} /></a>}
+        <p><strong>Problem</strong> {p.problem}</p>
+        <div className="stack">{p.stack.map(t => <span key={t}>{t}</span>)}</div>
+        <ul>{p.points.map(point => <li key={point}>{point}</li>)}</ul>
+        {p.outcome && <p>{p.outcome}</p>}
+        <div className="case-links">
+          <a href={p.githubUrl} aria-label={'GitHub for '+p.title}>GitHub</a>
+          {p.liveUrl && <a href={p.liveUrl} aria-label={'Live Demo of '+p.title}>Live Demo</a>}
         </div>
-        </div>
-        <div className="selector">
-          <select aria-label="Select project" value={active} onChange={e=>selectProject(Number(e.target.value))}>
-            {orderedProjects.map((item,i)=><option key={item.id} value={i}>{item.title}</option>)}
-          </select>
-          <div className="selector-step">
-            <button type="button" disabled={active === 0} onClick={() => selectProject(active - 1)}>
-              Previous
-            </button>
-            <span className="project-count" aria-live="polite">
-              {String(active + 1).padStart(2, '0')} / {String(orderedProjects.length).padStart(2, '0')}
-            </span>
-            <button
-              type="button"
-              disabled={active === orderedProjects.length - 1}
-              onClick={() => selectProject(active + 1)}
-            >
-              Next
-            </button>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
+      </article>)}
+    </div>
+    <details><summary>More projects</summary>
+      <div className="extras">{moreProjects.map(p => <article key={p.id}>
+        <h3>{p.title}</h3>
+        {p.cardImage && <img loading="lazy" src={p.cardImage.src} alt={p.cardImage.alt}/>}
+        <div className="case-links"><a href={p.githubUrl}>GitHub</a>{p.liveUrl && <a href={p.liveUrl}>Live Demo</a>}</div>
+      </article>)}</div>
+    </details>
+  </section>
 }
 
 function CopyPortfolioLink() {

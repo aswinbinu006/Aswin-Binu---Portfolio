@@ -6,12 +6,12 @@
  */
 
 import { siteConfig } from '../src/data/site';
-import { projects } from '../src/data/projects';
+import { projects, moreProjects } from '../src/data/projects';
 import { certificates } from '../src/data/certificates';
 import { internships } from '../src/data/internships';
 import { leadershipRoles } from '../src/data/leadership';
 import { universityRecord, schoolRecords, academicRows } from '../src/data/academics';
-import { Project, Certificate, LeadershipRole } from '../src/data/types';
+import { Certificate, LeadershipRole } from '../src/data/types';
 
 interface ValidationResult {
   passed: boolean;
@@ -62,39 +62,11 @@ if (!siteConfig.githubUrl || siteConfig.githubUrl.includes('example.com')) {
 
 // ---- 2. Projects ----
 console.log('\n📁 Validating projects...');
-projects.forEach((p: Project) => {
-  const prefix = `[${p.id}]`;
-
-  if (p.verification === 'placeholder') {
-    error(`${prefix} verification is "placeholder"`);
-  }
-
-  if (!p.contribution || p.contribution.trim() === '') {
-    error(`${prefix} missing "contribution" field (what you personally built)`);
-  }
-
-  if (!p.liveUrl && p.githubUrl) {
-    ok(prefix + ' Source-only project with repository link');
-  } else if (!p.liveUrl || p.liveUrl.includes('.demo')) {
-    warn(`${prefix} liveUrl points to .demo domain — deploy real demo or remove button`);
-  } else {
-    ok(`${prefix} liveUrl: ${p.liveUrl}`);
-  }
-
-  if (!p.githubUrl || !p.githubUrl.includes('github.com')) {
-    warn(`${prefix} githubUrl missing or not a GitHub URL`);
-  } else {
-    ok(`${prefix} githubUrl: ${p.githubUrl}`);
-  }
-
-  if (!p.role) warn(`${prefix} missing role`);
-  if (!p.year) warn(`${prefix} missing year`);
-  if (!p.duration) warn(`${prefix} missing duration`);
-  if (!p.highlights || p.highlights.length === 0) warn(`${prefix} no highlights`);
-  if (!p.cardImage) warn(`${prefix} missing cardImage (screenshot)`);
-});
-
-ok(`${projects.length} projects checked`);
+for (const p of [...projects, ...moreProjects]) {
+  if (!p.githubUrl.startsWith('https://github.com/')) error(p.id + ' missing repository');
+  if (p.liveUrl && !p.liveUrl.startsWith('https://')) error(p.id + ' invalid demo');
+}
+if (projects.length !== 4 || projects.some(p => !p.problem || !p.stack.length || p.points.length < 2)) error('Incomplete project grid');
 
 // ---- 3. Certificates ----
 console.log('\n📜 Validating certificates...');
@@ -183,7 +155,7 @@ for (const url of documents) {
 }
 
 const imageRefs = [
-  ...projects.map(p => p.cardImage?.src),
+  ...[...projects, ...moreProjects].map(p => p.cardImage?.src),
   ...certificates.map(c => c.image?.src),
   ...leadershipRoles.map(l => l.logo),
   ...internships.map(job => job.logo?.src),

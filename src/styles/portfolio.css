@@ -807,3 +807,16 @@ main :is(p a,.baseline a,#about a,.credential-links a,article a,.project-panel a
  #home .baseline{display:grid;justify-content:center;gap:6px}
  #home .baseline a{margin:0}
 }
+
+.case-grid,.extras{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,72px)}
+.extras{grid-template-columns:repeat(3,minmax(0,1fr))}
+#projects article,#publication article{background:#090909;padding-block:24px;border-top:1px solid #444;display:flex;flex-direction:column;align-items:stretch;min-width:0}
+#projects article img{width:100%;aspect-ratio:16/9;object-fit:contain;background:#111}
+#projects article>a{display:block}
+.stack,.case-links{display:flex;gap:8px;flex-wrap:wrap}
+.stack span{font-size:15px;padding:4px 10px;border:1px solid #454545;border-radius:5px;color:var(--link)}
+.case-links{gap:24px;margin-top:auto}
+.case-grid ul,.experience-list ul{list-style:disc;padding-left:1.2em;line-height:1.55;margin:18px 0;color:#ddd}
+.case-grid li+li,.experience-list li+li{margin-top:8px}
+#projects details{margin-top:30px}
+@media(max-width:760px){.case-grid,.extras{grid-template-columns:minmax(0,1fr)}}
