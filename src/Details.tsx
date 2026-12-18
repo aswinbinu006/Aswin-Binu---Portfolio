@@ -311,7 +311,7 @@ function Contact() {
       <div className="split">
         <div>
           <h2>Get in touch</h2>
-          <p>I&rsquo;m open to internships and full-time roles as a machine learning or full-stack developer.</p>
+          <p>Contact me about agentic AI and applied machine learning.</p>
           <a href={'mailto:' + site.email}>{site.email}</a>
           <button type="button" onClick={handleCopy}>
             {copied ? 'Email copied' : 'Copy email'}

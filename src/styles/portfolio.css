@@ -799,3 +799,11 @@ main :is(p a,.baseline a,#about a,.credential-links a,article a,.project-panel a
 .copy-portfolio{min-width:9em;max-width:100%}
 .copy-portfolio button{color:var(--link)}
 .copy-portfolio p{user-select:all;font-size:16px}
+
+.hero-actions{display:flex;gap:24px;justify-content:center}
+#home .baseline small{display:block}
+@media(max-width:760px){
+ #home{--lead-in:0px;--photo:min(78vw,calc((100svh - 326px)*.8))}
+ #home .baseline{display:grid;justify-content:center;gap:6px}
+ #home .baseline a{margin:0}
+}

@@ -309,12 +309,10 @@ export default function Portfolio() {
           </a>
           <div className="baseline">
             <p>
-              Computer Science student at SIT Nagpur
-              <br /><em>{site.role}</em>
+              <em>{site.role}</em>{site.statusChip && <small>{site.statusChip}</small>}
             </p>
-            <a href="#projects" onMouseEnter={prepareDetails} onFocus={prepareDetails} onClick={prepareDetails}>
-              View work
-            </a>
+            <div className="hero-actions"><a href="#projects" onMouseEnter={prepareDetails} onFocus={prepareDetails} onClick={prepareDetails}>
+              View work</a><a href={site.resumeUrl}>Resume</a></div>
           </div>
         </section>
         <section id="about" ref={about}>

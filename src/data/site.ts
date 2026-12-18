@@ -2,8 +2,8 @@ import { SiteConfig } from './types';
 
 export const siteConfig: SiteConfig = {
   name: "Aswin Binu",
-  role: "Machine Learning & Full-Stack Developer",
-  statusChip: "Open to AI/ML internships",
+  role: "AI Engineering Student | Agentic AI & Applied ML",
+  statusChip: "", // TODO(Aswin) Supply availability line.
   tagline: "I build intelligent systems and practical tools using machine learning to solve real world problems.",
   aboutParagraphs: [
     "I enjoy building products, exploring machine learning and creating impactful solutions. I like turning ideas into practical tools that help solve real world problems.",

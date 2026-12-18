@@ -21,6 +21,6 @@ const canonical = base + 'aswin-binu';
 assert(html.includes('rel="canonical" href="' + canonical + '"'));
 assert(html.includes('property="og:url" content="' + canonical + '"'));
 assert(html.includes('rel="image_src" href="' + base + versioned + '"'));
-assert.equal(hash, '6fec97e49273', 'Review the new sharing card before changing the approved image hash');
+assert.equal(hash, '772fe5c242bc', 'Review the new sharing card before changing the approved image hash');
 copyFileSync('dist/' + file, 'dist/' + versioned);
 writeFileSync('dist/index.html', html);
