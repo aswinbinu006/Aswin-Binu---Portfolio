@@ -4,13 +4,15 @@ export const siteConfig: SiteConfig = {
   name: "Aswin Binu",
   role: "AI Engineering Student | Agentic AI & Applied ML",
   statusChip: "", // TODO(Aswin) Supply availability line.
-  tagline: "I build intelligent systems and practical tools using machine learning to solve real world problems.",
+  tagline: "AI Engineering Student | Agentic AI & Applied ML",
   aboutParagraphs: [
-    "I enjoy building products, exploring machine learning and creating impactful solutions. I like turning ideas into practical tools that help solve real world problems.",
-    "I am always curious, always learning and always looking for ways to improve, collaborate and build things that make a difference."
+    "I’m a third-year B.Tech CSE (AI & ML) student at SIT Nagpur.",
+    "I build multi-agent AI systems and work on applied machine learning.",
+    "I co-authored a paper at IEEE MPCON 2025.",
+    "I chair the IEEE Student Branch for 2026–27."
   ],
   educationFact: "B.Tech CSE (AI & ML) · SIT Nagpur",
-  focusFact: "Machine Learning · Full-Stack Development · Product Building",
+  focusFact: "Agentic AI & Applied ML",
   locationFact: "Nagpur, India",
   email: "aswinbinu006@gmail.com",
   linkedinUrl: "https://www.linkedin.com/in/aswin-binu-587978320",

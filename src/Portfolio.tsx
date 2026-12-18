@@ -319,13 +319,7 @@ export default function Portfolio() {
           <div className="about-media" aria-hidden="true" />
           <div>
             <h2>About</h2>
-            <p>
-              I study computer science at SIT Nagpur. I’m interested in machine learning and building web apps that help students
-              decide what to study.
-            </p>
-            <p>
-              At Maincrafts Technology, I built and tested prediction models. After serving as CSI Event Manager, I was elected Chair of the IEEE Student Branch at SIT Nagpur.
-            </p>
+            {site.aboutParagraphs.map(line => <p key={line}>{line}</p>)}
             <a href="#internships" onMouseEnter={prepareDetails} onFocus={prepareDetails} onClick={prepareDetails}>
               View experience and academics
             </a>
