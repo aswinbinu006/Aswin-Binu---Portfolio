@@ -3,7 +3,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { projects, moreProjects } from './data/projects';
 import { internships } from './data/internships';
 import { leadershipRoles } from './data/leadership';
-import { universityRecord } from './data/academics';
+import { schoolRecords, universityRecord } from './data/academics';
 import { skillGroups } from './data/skills';
 import { certificates } from './data/certificates';
 import { siteConfig as site } from './data/site';
@@ -430,44 +430,56 @@ export default function Details() {
             <strong>CGPA 7.58/10 through Sem IV</strong>
             <details className="academic-disclosure">
               <summary>
-                <span className="summary-label">Semester results and school marks</span>
+                <span className="summary-label">Academic results</span>
               </summary>
-              <table aria-label="Semester results">
-                <thead>
-                  <tr>
-                    <th scope="col">Semester</th>
-                    <th scope="col">SGPA</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {universityRecord.semesters
-                    .filter((s) => s.sgpa != null)
-                    .map((s) => (
-                      <tr key={s.label}>
-                        <th scope="row">{s.label}</th>
-                        <td>{s.sgpa?.toFixed(2)}</td>
-                      </tr>
-                    ))}
-                </tbody>
-              </table>
-              <table aria-label="School results">
-                <thead>
-                  <tr>
-                    <th scope="col">School</th>
-                    <th scope="col">Marks</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <th scope="row">Class X</th>
-                    <td>90.4%</td>
-                  </tr>
-                  <tr>
-                    <th scope="row">Class XII</th>
-                    <td>76%</td>
-                  </tr>
-                </tbody>
-              </table>
+              {universityRecord.semesters.filter(sem => sem.sgpa != null).map(sem => (
+                <details key={sem.label} className="academic-disclosure subject-results" name="subject-results">
+                  <summary>
+                    {sem.label.replace('Sem ', 'Semester ')}
+                    <strong>{sem.sgpa?.toFixed(2)} SGPA</strong>
+                  </summary>
+                  <table aria-label={sem.label + ' subjects'}>
+                    <thead>
+                      <tr><th scope="col">Subject</th><th scope="col">Grade</th><th scope="col">Credits</th></tr>
+                    </thead>
+                    <tbody>
+                      {sem.subjects.map(item => (
+                        <tr key={item.name}>
+                          <th scope="row">{item.name}</th>
+                          <td>{item.grade}</td>
+                          <td>{item.credits}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </details>
+              ))}
+              {(['10th', '12th'] as const).map(key => {
+                const record = schoolRecords[key];
+                const label = key === '10th' ? 'Class X' : 'Class XII';
+                return (
+                  <details key={key} className="academic-disclosure subject-results" name="subject-results">
+                    <summary>
+                      {label}
+                      <strong>{record.overallScore.replace('.0%', '%')}</strong>
+                    </summary>
+                    <table aria-label={label + ' subject marks'}>
+                      <thead>
+                        <tr><th scope="col">Subject</th><th scope="col">Marks</th><th scope="col">Grade</th></tr>
+                      </thead>
+                      <tbody>
+                        {record.subjects.map(item => (
+                          <tr key={item.subject}>
+                            <th scope="row">{item.subject}</th>
+                            <td>{item.marks}/{item.max}</td>
+                            <td>{item.grade}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </details>
+                );
+              })}
             </details>
           </div>
         </div>

@@ -57,7 +57,6 @@ export const certificates: Certificate[] = [
     description: "Mastered fundamental data structures, search and sort algorithms, algorithmic analysis, time and space complexity, and practical problem solving implemented in Python.",
     skills: ["Data Structures", "Algorithms", "Python", "Problem Solving", "Time & Space Complexity", "Optimization"],
     // TODO(Aswin) Supply a direct Infosys credential URL if available.
-    credentialUrl: "https://verify.onwingspan.com",
     image: {
       src: "/assets/cert-infosys-dsa.webp",
       alt: "Infosys Springboard Data Structures and Algorithms using Python Certificate",

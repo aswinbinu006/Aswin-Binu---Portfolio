@@ -767,3 +767,9 @@ form input[hidden]{display:none!important}
  #home h1{top:112px}
  #home .baseline{top:calc(120px + min(14vw,72px))}
 }
+
+.academic-disclosure.subject-results{margin:0;padding:0;border-bottom:0;border-top:1px solid #303030}
+.subject-results>summary{display:flex;align-items:center;min-height:48px;gap:8px;font-size:clamp(15px,1.3vw,18px)}
+.subject-results>summary strong{margin-left:auto;color:var(--accent);font-variant-numeric:tabular-nums;white-space:nowrap}
+.subject-results table{margin:0 0 12px}
+.subject-results :is(td,th){padding-block:8px}
