@@ -840,3 +840,5 @@ main section:not(#home){min-height:0;padding-block:clamp(34px,5vw,84px)}
 #internships article small{white-space:normal}
 @media(max-width:960px){#internships{grid-template-columns:1fr}#internships h2{position:static}}
 @media(max-width:760px){#phone-menu nav{margin-top:8px}#phone-menu nav a{min-height:clamp(44px,7vh,64px)}}
+
+form input[hidden]{display:none!important}

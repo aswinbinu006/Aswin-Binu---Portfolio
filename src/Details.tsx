@@ -150,6 +150,8 @@ function Contact() {
                   e.preventDefault();
                   const form = e.currentTarget;
                   const data = new FormData(form);
+                  if (data.get('botcheck') || status === 'Sending…') return;
+                  data.delete('botcheck');
                   const name = String(data.get('name') ?? '').trim();
                   const email = String(data.get('email') ?? '').trim();
                   const body = String(data.get('message') ?? '').trim();
@@ -198,6 +200,7 @@ function Contact() {
                   }
                 }}
               >
+                <input type="text" name="botcheck" autoComplete="off" tabIndex={-1} hidden />
                 <label>
                   Name
                   <input
@@ -239,7 +242,7 @@ function Contact() {
       </div>
       {status && (
         <p className="form-feedback" role={isError ? 'alert' : 'status'}>
-          {status}
+          {status} {isError && <a href={'mailto:' + site.email}>Email me directly</a>}
         </p>
       )}
       <footer>
