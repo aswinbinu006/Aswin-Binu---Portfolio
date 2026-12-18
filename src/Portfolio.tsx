@@ -1,15 +1,14 @@
 import { InteractiveGrid } from '@/components/ui/interactive-grid';
 import { useSmoothScroll } from './hooks/useSmoothScroll';
 import { useSpatialScroll } from './hooks/useSpatialScroll';
-import { Component, lazy, ReactNode, Suspense, useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Analytics } from '@vercel/analytics/react';
 import { useMotionBudget } from './hooks/useMotionBudget';
 import { useReferralTracking } from './lib/analytics';
 import { siteConfig as site } from './data/site';
 const logo = '/logo.webp';
 
-const loadDetails = () => import('./Details');
-const Details = lazy(loadDetails);
+import Details from './Details';
 const links = {
   about: 'About',
   projects: 'Work',
@@ -19,58 +18,6 @@ const links = {
   credentials: 'Certificates',
   contact: 'Contact',
 };
-
-const shellSections = [
-  ['projects', 'Projects'],
-  ['internships', 'Experience and Academics'],
-  ['publication', 'Publication'],
-  ['skills', 'Technical skills'],
-  ['credentials', 'Certificates'],
-  ['contact', 'Get in touch'],
-] as const;
-
-function DetailsShells({ loading }: { loading?: boolean }) {
-  return (
-    <>
-      {shellSections.map(([id, heading], idx) => (
-        <section id={id} key={id} className="anchor-shell">
-          <h2>{heading}</h2>
-          {loading && idx === 0 && <p role="status">Loading work…</p>}
-        </section>
-      ))}
-    </>
-  );
-}
-
-class DetailsBoundary extends Component<
-  { children: ReactNode; onRetry: () => void },
-  { hasError: boolean }
-> {
-  state = { hasError: false };
-  static getDerivedStateFromError() {
-    return { hasError: true };
-  }
-  render() {
-    if (this.state.hasError) {
-      return (
-        <section id="projects" className="anchor-shell">
-          <h2>Projects</h2>
-          <p role="alert">Unable to load the remaining sections. Check your connection and try again.</p>
-          <button
-            type="button"
-            onClick={() => {
-              this.setState({ hasError: false });
-              this.props.onRetry();
-            }}
-          >
-            Retry loading
-          </button>
-        </section>
-      );
-    }
-    return this.props.children;
-  }
-}
 
 function Intro() {
   const [visible, setVisible] = useState(() => {
@@ -145,10 +92,7 @@ export default function Portfolio() {
   useSpatialScroll();
   useSmoothScroll();
   const [menu, open] = useState(false);
-  const [ready, load] = useState(Boolean(location.hash));
-  const [retryKey, setRetryKey] = useState(0);
   const trigger = useRef<HTMLButtonElement>(null);
-  const about = useRef<HTMLElement>(null);
   const mobileMenu = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
@@ -162,28 +106,7 @@ export default function Portfolio() {
   }, []);
 
 
-  const prepareDetails = () => {
-    loadDetails();
-    load(true);
-  };
-
   useEffect(() => {
-    if (ready) loadDetails();
-  }, [ready]);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          loadDetails();
-          load(true);
-          observer.disconnect();
-        }
-      },
-      { rootMargin: '400px 0px', threshold: 0.01 }
-    );
-    if (about.current) observer.observe(about.current);
-
     const close = (e: KeyboardEvent) => {
       if (e.key === 'Escape' && menu) {
         open(false);
@@ -194,19 +117,10 @@ export default function Portfolio() {
       if (event.target instanceof Element && !event.target.closest("header")) open(false);
     };
     document.addEventListener("pointerdown", dismiss);
-    const jump = () => {
-      if (location.hash && location.hash !== '#home') {
-        loadDetails();
-        load(true);
-      }
-    };
     window.addEventListener('keydown', close);
-    window.addEventListener('hashchange', jump);
     return () => {
-      observer.disconnect();
       document.removeEventListener('pointerdown', dismiss);
       window.removeEventListener('keydown', close);
-      window.removeEventListener('hashchange', jump);
     };
   }, [menu]);
 
@@ -249,7 +163,6 @@ export default function Portfolio() {
         <button className="phone-trigger" type="button" aria-haspopup="dialog" aria-controls="phone-menu"
           onClick={() => {
             mobileMenu.current?.showModal();
-            prepareDetails();
           }}>Menu</button>
         <button className="menu-toggle" ref={trigger} type="button" aria-expanded={menu} aria-controls="nav" onClick={() => open(!menu)}>
           {menu ? 'Close' : 'Menu'}
@@ -257,11 +170,8 @@ export default function Portfolio() {
         <nav
           id="nav" aria-label="Sections"
           className={menu ? 'open' : ''}
-          onMouseEnter={prepareDetails}
-          onFocus={prepareDetails}
           onClick={() => {
             open(false);
-            prepareDetails();
           }}
         >
           {menu && <a href="#home">Home</a>}
@@ -306,36 +216,28 @@ export default function Portfolio() {
           <h1>
             <span>Aswin</span> <span>Binu</span>
           </h1>
-          <a className="available" href="#contact" onMouseEnter={prepareDetails} onFocus={prepareDetails} onClick={prepareDetails}>
+          <a className="available" href="#contact">
             Open to work
           </a>
           <div className="baseline">
             <p>
               <em>{site.role}</em>{site.statusChip && <small>{site.statusChip}</small>}
             </p>
-            <div className="hero-actions"><a href="#projects" onMouseEnter={prepareDetails} onFocus={prepareDetails} onClick={prepareDetails}>
+            <div className="hero-actions"><a href="#projects">
               View work</a><a href={site.resumeUrl}>Resume</a></div>
           </div>
         </section>
-        <section id="about" ref={about}>
+        <section id="about">
           <div className="about-media" aria-hidden="true" />
           <div>
             <h2>About</h2>
             {site.aboutParagraphs.map(line => <p key={line}>{line}</p>)}
-            <a href="#internships" onMouseEnter={prepareDetails} onFocus={prepareDetails} onClick={prepareDetails}>
+            <a href="#internships">
               View experience and academics
             </a>
           </div>
         </section>
-        {ready ? (
-          <DetailsBoundary key={retryKey} onRetry={() => setRetryKey((k) => k + 1)}>
-            <Suspense fallback={<DetailsShells loading />}>
-              <Details />
-            </Suspense>
-          </DetailsBoundary>
-        ) : (
-          <DetailsShells />
-        )}
+        <Details />
       </main>
     </>
   );
