@@ -414,6 +414,17 @@ export default function Details() {
         </div>
       </section>
 
+      <section id="publication">
+        <h2>Publication</h2>
+        <article>
+          <h3>Enhancing Conversational AI with Emotion Recognition: A Multimodal Approach</h3>
+          <p>2025 IEEE Madhya Pradesh Section Conference (MPCON), Aug 2025</p>
+          <p>As co-author, I led manuscript drafting, structuring and editing.</p>
+          <div><a href="https://doi.org/10.1109/MPCON66082.2025.11256758">DOI</a></div>
+          {/* TODO(Aswin) Supply ResearchGate publication URL. */}
+        </article>
+      </section>
+
       <section id="skills">
         <h2>Technical skills</h2>
         {skillGroups.map((g) => (

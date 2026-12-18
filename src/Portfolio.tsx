@@ -14,6 +14,7 @@ const links = {
   about: 'About',
   projects: 'Work',
   internships: 'Experience and Academics',
+  publication: 'Publication',
   skills: 'Technical skills',
   credentials: 'Certificates',
   contact: 'Contact',
@@ -22,6 +23,7 @@ const links = {
 const shellSections = [
   ['projects', 'Projects'],
   ['internships', 'Experience and Academics'],
+  ['publication', 'Publication'],
   ['skills', 'Technical skills'],
   ['credentials', 'Certificates'],
   ['contact', 'Get in touch'],
