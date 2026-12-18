@@ -1,5 +1,5 @@
 import { ColourRevealImage } from './components/ui/ColourRevealImage';
-import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { projects, moreProjects } from './data/projects';
 import { internships } from './data/internships';
 import { leadershipRoles } from './data/leadership';
@@ -20,13 +20,14 @@ function Skill({ name }: { name: string }) {
 }
 
 function useMedia(condition: string) {
-  const query = useMemo(() => matchMedia(condition), [condition]);
-  const [enabled, setEnabled] = useState(query.matches);
+  const [enabled, setEnabled] = useState(false);
   useEffect(() => {
+    const query = matchMedia(condition);
     const update = () => setEnabled(query.matches);
+    update();
     query.addEventListener('change', update);
     return () => query.removeEventListener('change', update);
-  }, [query]);
+  }, [condition]);
   return enabled;
 }
 function Work() {

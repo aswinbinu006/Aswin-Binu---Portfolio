@@ -20,11 +20,12 @@ const links = {
 };
 
 function Intro() {
-  const [visible, setVisible] = useState(() => {
+  const [visible, setVisible] = useState(false);
+  useEffect(() => {
     const navigation = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
-    return !matchMedia('(prefers-reduced-motion: reduce)').matches &&
-      (!location.hash || navigation?.type === 'reload');
-  });
+    setVisible(!matchMedia('(prefers-reduced-motion: reduce)').matches &&
+      (!location.hash || navigation?.type === 'reload'));
+  }, []);
   const [leaving, setLeaving] = useState(false);
 
   useEffect(() => {

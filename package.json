@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc && vite build && node scripts/share-preview.js",
+    "build": "tsc && vite build && node scripts/share-preview.js && node scripts/prerender.js",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "check:content": "node scripts/check-content.js",

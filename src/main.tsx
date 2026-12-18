@@ -11,8 +11,11 @@ if (canonical && ['/', '/index.html', '/portfolio', '/portfolio.html'].includes(
   history.replaceState(history.state, '', path + location.search + location.hash);
 }
 
-ReactDOM.createRoot(document.getElementById('root')!).render(
+const app = (
   <React.StrictMode>
     <App />
   </React.StrictMode>
 );
+const root = document.getElementById('root')!;
+if (root.hasChildNodes()) ReactDOM.hydrateRoot(root, app);
+else ReactDOM.createRoot(root).render(app);
