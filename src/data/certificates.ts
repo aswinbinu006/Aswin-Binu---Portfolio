@@ -12,7 +12,7 @@ export const certificates: Certificate[] = [
     credentialId: "UC-1b0207a4-42eb-4717-835a-8fa346a4fa8a",
     credentialUrl: "https://ude.my/UC-1b0207a4-42eb-4717-835a-8fa346a4fa8a",
     image: {
-      src: "/assets/cert-udemy-agentic-ai.png",
+      src: "/assets/cert-udemy-agentic-ai.webp",
       alt: "Mastering Agentic AI Certificate of Completion",
     },
     verification: "verified",
@@ -28,7 +28,7 @@ export const certificates: Certificate[] = [
     credentialId: "edda2a42-ab6f-4931-99db-02ee55d4e42e",
     credentialUrl: "https://www.credly.com/badges/edda2a42-ab6f-4931-99db-02ee55d4e42e",
     image: {
-      src: "/assets/cert-redhat-rh124.png",
+      src: "/assets/cert-redhat-rh124.webp",
       alt: "Red Hat System Administration I Certificate",
     },
     verification: "verified",
@@ -43,7 +43,7 @@ export const certificates: Certificate[] = [
     skills: ["ServiceNow Administration", "Agentic AI", "Automated Test Framework (ATF)", "Flow Designer", "CSA Exam Prep", "Reporting"],
     credentialId: "SNU2003614",
     image: {
-      src: "/assets/cert-servicenow.png",
+      src: "/assets/cert-servicenow.webp",
       alt: "ServiceNow Virtual Internship Program Certificate",
     },
     verification: "verified",
@@ -56,10 +56,10 @@ export const certificates: Certificate[] = [
     issueDate: "Oct 2025",
     description: "Mastered fundamental data structures, search and sort algorithms, algorithmic analysis, time and space complexity, and practical problem solving implemented in Python.",
     skills: ["Data Structures", "Algorithms", "Python", "Problem Solving", "Time & Space Complexity", "Optimization"],
-    credentialId: "verify.onwingspan.com",
+    // TODO(Aswin) Supply a direct Infosys credential URL if available.
     credentialUrl: "https://verify.onwingspan.com",
     image: {
-      src: "/assets/cert-infosys-dsa.png",
+      src: "/assets/cert-infosys-dsa.webp",
       alt: "Infosys Springboard Data Structures and Algorithms using Python Certificate",
     },
     verification: "verified",
@@ -74,7 +74,7 @@ export const certificates: Certificate[] = [
     skills: ["Python Programming", "AD141", "Object-Oriented Programming", "Automation Scripting", "Exception Handling"],
     credentialId: "AD141-SIT-2025",
     image: {
-      src: "/assets/cert-redhat-python.png",
+      src: "/assets/cert-redhat-python.webp",
       alt: "Red Hat Introduction to Python Programming Certificate",
     },
     verification: "verified",

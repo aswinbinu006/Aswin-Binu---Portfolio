@@ -10,10 +10,33 @@ import { siteConfig as site } from './data/site';
 
 function Skill({ name }: { name: string }) {
   const id = name.toLowerCase().replace(/[. -]/g, '');
-  const hasMark = ['python','typescript','javascript','scikitlearn','pandas','numpy','react','postgresql','firebase','docker','git','github','vercel'].includes(id);
+  const hasMark = [
+    'python',
+    'typescript',
+    'javascript',
+    'scikitlearn',
+    'pandas',
+    'numpy',
+    'react',
+    'postgresql',
+    'firebase',
+    'docker',
+    'git',
+    'github',
+    'vercel',
+  ].includes(id);
   return (
-    <span tabIndex={0}>
-      {hasMark && <img alt="" loading="lazy" decoding="async" width="25" height="25" src={'/assets/tech/' + id + '.svg'} />}
+    <span>
+      {hasMark && (
+        <img
+          alt=""
+          loading="lazy"
+          decoding="async"
+          width="25"
+          height="25"
+          src={'/assets/tech/' + id + '.svg'}
+        />
+      )}
       {name}
     </span>
   );
@@ -31,31 +54,68 @@ function useMedia(condition: string) {
   return enabled;
 }
 function Work() {
-  return <section id="projects">
-    <h2>Projects</h2>
-    <div className="case-grid">
-      {projects.map(p => <article key={p.id}>
-        <h3>{p.title}</h3>
-        <p>{p.summary}</p>
-        {p.cardImage && <a href={p.liveUrl || p.githubUrl}><img loading="lazy" decoding="async" src={p.cardImage.src} alt={p.cardImage.alt} /></a>}
-        <p><strong>Problem</strong> {p.problem}</p>
-        <div className="stack">{p.stack.map(t => <span key={t}>{t}</span>)}</div>
-        <ul>{p.points.map(point => <li key={point}>{point}</li>)}</ul>
-        {p.outcome && <p>{p.outcome}</p>}
-        <div className="case-links">
-          <a href={p.githubUrl} aria-label={'GitHub for '+p.title}>GitHub</a>
-          {p.liveUrl && <a href={p.liveUrl} aria-label={'Live Demo of '+p.title}>Live Demo</a>}
+  return (
+    <section id="projects">
+      <h2>Projects</h2>
+      <div className="case-grid">
+        {projects.map((p) => (
+          <article key={p.id}>
+            <h3>{p.title}</h3>
+            <p>{p.summary}</p>
+            {p.cardImage && (
+              <a href={p.liveUrl || p.githubUrl}>
+                <img
+                  loading="lazy"
+                  decoding="async"
+                  src={p.cardImage.src}
+                  alt={p.cardImage.alt + (p.liveUrl ? ' — open live demo' : ' — open GitHub repository')}
+                />
+              </a>
+            )}
+            <p>
+              <strong>Problem</strong> {p.problem}
+            </p>
+            <div className="stack">
+              {p.stack.map((t) => (
+                <span key={t}>{t}</span>
+              ))}
+            </div>
+            <ul>
+              {p.points.map((point) => (
+                <li key={point}>{point}</li>
+              ))}
+            </ul>
+            {p.outcome && <p>{p.outcome}</p>}
+            <div className="case-links">
+              <a href={p.githubUrl} aria-label={'GitHub for ' + p.title}>
+                GitHub
+              </a>
+              {p.liveUrl && (
+                <a href={p.liveUrl} aria-label={'Live Demo of ' + p.title}>
+                  Live Demo
+                </a>
+              )}
+            </div>
+          </article>
+        ))}
+      </div>
+      <details>
+        <summary>More projects</summary>
+        <div className="extras">
+          {moreProjects.map((p) => (
+            <article key={p.id}>
+              <h3>{p.title}</h3>
+              {p.cardImage && <img loading="lazy" src={p.cardImage.src} alt={p.cardImage.alt} />}
+              <div className="case-links">
+                <a href={p.githubUrl}>GitHub</a>
+                {p.liveUrl && <a href={p.liveUrl}>Live Demo</a>}
+              </div>
+            </article>
+          ))}
         </div>
-      </article>)}
-    </div>
-    <details><summary>More projects</summary>
-      <div className="extras">{moreProjects.map(p => <article key={p.id}>
-        <h3>{p.title}</h3>
-        {p.cardImage && <img loading="lazy" src={p.cardImage.src} alt={p.cardImage.alt}/>}
-        <div className="case-links"><a href={p.githubUrl}>GitHub</a>{p.liveUrl && <a href={p.liveUrl}>Live Demo</a>}</div>
-      </article>)}</div>
-    </details>
-  </section>
+      </details>
+    </section>
+  );
 }
 
 function CopyPortfolioLink() {
@@ -188,7 +248,10 @@ function Contact() {
                   data.set('message', body);
 
                   try {
-                    const response = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: data });
+                    const response = await fetch('https://api.web3forms.com/submit', {
+                      method: 'POST',
+                      body: data,
+                    });
                     if (!response.ok || !(await response.json()).success) throw Error();
                     form.reset();
                     setSent(true);
@@ -256,14 +319,16 @@ function Contact() {
           Resume
         </a>
         <CopyPortfolioLink />
-        <small>© {new Date().getFullYear()} {site.name}</small>
+        <small>
+          © {new Date().getFullYear()} {site.name}
+        </small>
         <a href="#home">Back to top</a>
       </footer>
     </section>
   );
 }
 
-function RecordGroup({ mobile, title, children }: {mobile: boolean; title: string; children: ReactNode}) {
+function RecordGroup({ mobile, title, children }: { mobile: boolean; title: string; children: ReactNode }) {
   if (!mobile) return <>{children}</>;
   return (
     <details className="mobile-record">
@@ -288,13 +353,29 @@ export default function Details() {
     }
   }, []);
 
-  const credential = (c: typeof certificates[number]) => (
+  const credential = (c: (typeof certificates)[number]) => (
     <details className="award" key={c.id}>
-      <summary><span>{c.title}<small>{c.issuer} · {c.issueDate}</small></span><span className="preview-label">Preview</span></summary>
+      <summary>
+        <span>
+          {c.title}
+          <small>
+            {c.issuer} · {c.issueDate}
+          </small>
+        </span>
+        <span aria-hidden="true" className="preview-label">
+          Preview
+        </span>
+      </summary>
       {c.image && <ColourRevealImage src={c.image.src} alt={c.title + ' certificate'} />}
       <div className="credential-links">
-        <a href={c.documentUrl} target="_blank" rel="noreferrer">View certificate</a>
-        {c.credentialUrl?.startsWith('https://') && <a href={c.credentialUrl} target="_blank" rel="noreferrer">Verify credential</a>}
+        <a href={c.documentUrl} target="_blank" rel="noreferrer">
+          View certificate
+        </a>
+        {c.credentialUrl?.startsWith('https://') && (
+          <a href={c.credentialUrl} target="_blank" rel="noreferrer">
+            Verify credential
+          </a>
+        )}
       </div>
     </details>
   );
@@ -302,54 +383,90 @@ export default function Details() {
     <>
       <Work />
       <section id="internships">
-        <h2>Experience <span>&amp;</span> Academics</h2>
+        <h2>
+          Experience <span>&amp;</span> Academics
+        </h2>
         <div className="experience-list">
-        <article>
-          <img loading="lazy" decoding="async" src={job.logo?.src} alt="" />
-          <div>
-            <h3>{job.role}</h3>
-            <span className="organization">{job.company}</span>
-            <RecordGroup mobile={mobile} title="Internship details">
-            <ul>{job.bullets?.map(point => <li key={point}>{point}</li>)}</ul>
-            <a href={job.certificateUrl} target="_blank" rel="noreferrer">
-              Internship certificate
-            </a>
-            <a href={job.letterOfRecommendationUrl} target="_blank" rel="noreferrer">
-              Recommendation letter
-            </a>
-            </RecordGroup>
-          </div>
-          <small>{job.period} · {job.workMode}</small>
-        </article>
-        {leadershipRoles.map((r) => (
-          <article key={r.id}>
-            <img
-              loading="lazy"
-              decoding="async"
-              alt=""
-              src={r.logo}
-            />
+          <article>
+            <img loading="lazy" decoding="async" src={job.logo?.src} alt="" />
             <div>
-              <h3>{r.title}</h3>
-              <span className="organization">{r.organization}</span>
-              <RecordGroup mobile={mobile} title="Responsibilities"><p>{r.description}</p></RecordGroup>
+              <h3>{job.role}</h3>
+              <span className="organization">{job.company}</span>
+              <RecordGroup mobile={mobile} title="Internship details">
+                <ul>
+                  {job.bullets?.map((point) => (
+                    <li key={point}>{point}</li>
+                  ))}
+                </ul>
+                <a href={job.certificateUrl} target="_blank" rel="noreferrer">
+                  Internship certificate
+                </a>
+                <a href={job.letterOfRecommendationUrl} target="_blank" rel="noreferrer">
+                  Recommendation letter
+                </a>
+              </RecordGroup>
             </div>
-            <small>{r.period}</small>
+            <small>
+              {job.period} · {job.workMode}
+            </small>
           </article>
-        ))}
+          {leadershipRoles.map((r) => (
+            <article key={r.id}>
+              <img loading="lazy" decoding="async" alt="" src={r.logo} />
+              <div>
+                <h3>{r.title}</h3>
+                <span className="organization">{r.organization}</span>
+                <RecordGroup mobile={mobile} title="Responsibilities">
+                  <p>{r.description}</p>
+                </RecordGroup>
+              </div>
+              <small>{r.period}</small>
+            </article>
+          ))}
 
           <div className="academics-block">
             <h3>B.Tech CSE (AI &amp; ML)</h3>
             <p>SIT Nagpur · 2024–2028 (Expected)</p>
             <strong>CGPA 7.58/10 through Sem IV</strong>
             <details className="academic-disclosure">
-              <summary><span className="summary-label">Semester results and school marks</span></summary>
-              <table aria-label="Semester results"><thead><tr><th scope="col">Semester</th><th scope="col">SGPA</th></tr></thead>
-                <tbody>{universityRecord.semesters.filter(s => s.sgpa != null).map(s =>
-                  <tr key={s.label}><th scope="row">{s.label}</th><td>{s.sgpa?.toFixed(2)}</td></tr>)}</tbody>
+              <summary>
+                <span className="summary-label">Semester results and school marks</span>
+              </summary>
+              <table aria-label="Semester results">
+                <thead>
+                  <tr>
+                    <th scope="col">Semester</th>
+                    <th scope="col">SGPA</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {universityRecord.semesters
+                    .filter((s) => s.sgpa != null)
+                    .map((s) => (
+                      <tr key={s.label}>
+                        <th scope="row">{s.label}</th>
+                        <td>{s.sgpa?.toFixed(2)}</td>
+                      </tr>
+                    ))}
+                </tbody>
               </table>
-              <table aria-label="School results"><thead><tr><th scope="col">School</th><th scope="col">Marks</th></tr></thead>
-                <tbody><tr><th scope="row">Class X</th><td>90.4%</td></tr><tr><th scope="row">Class XII</th><td>76%</td></tr></tbody>
+              <table aria-label="School results">
+                <thead>
+                  <tr>
+                    <th scope="col">School</th>
+                    <th scope="col">Marks</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Class X</th>
+                    <td>90.4%</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Class XII</th>
+                    <td>76%</td>
+                  </tr>
+                </tbody>
               </table>
             </details>
           </div>
@@ -362,7 +479,9 @@ export default function Details() {
           <h3>Enhancing Conversational AI with Emotion Recognition: A Multimodal Approach</h3>
           <p>2025 IEEE Madhya Pradesh Section Conference (MPCON), Aug 2025</p>
           <p>As co-author, I led manuscript drafting, structuring and editing.</p>
-          <div><a href="https://doi.org/10.1109/MPCON66082.2025.11256758">DOI</a></div>
+          <div>
+            <a href="https://doi.org/10.1109/MPCON66082.2025.11256758">DOI</a>
+          </div>
           {/* TODO(Aswin) Supply ResearchGate publication URL. */}
         </article>
       </section>
@@ -383,8 +502,11 @@ export default function Details() {
 
       <section id="credentials">
         <h2>Certificates</h2>
-        {certificates.slice(0,3).map(credential)}
-        <details><summary>Other certificates</summary>{certificates.slice(3).map(credential)}</details>
+        {certificates.slice(0, 3).map(credential)}
+        <details>
+          <summary>Other certificates</summary>
+          {certificates.slice(3).map(credential)}
+        </details>
       </section>
 
       <Contact />

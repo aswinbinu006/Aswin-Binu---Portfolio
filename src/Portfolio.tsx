@@ -6,9 +6,9 @@ import { Analytics } from '@vercel/analytics/react';
 import { useMotionBudget } from './hooks/useMotionBudget';
 import { useReferralTracking } from './lib/analytics';
 import { siteConfig as site } from './data/site';
-const logo = '/logo.webp';
-
 import Details from './Details';
+
+const logo = '/logo.webp';
 const links = {
   about: 'About',
   projects: 'Work',
@@ -22,9 +22,12 @@ const links = {
 function Intro() {
   const [visible, setVisible] = useState(false);
   useEffect(() => {
-    const navigation = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
-    setVisible(!matchMedia('(prefers-reduced-motion: reduce)').matches &&
-      (!location.hash || navigation?.type === 'reload'));
+    const navigation = performance.getEntriesByType('navigation')[0] as
+      PerformanceNavigationTiming | undefined;
+    setVisible(
+      !matchMedia('(prefers-reduced-motion: reduce)').matches &&
+        (!location.hash || navigation?.type === 'reload'),
+    );
   }, []);
   const [leaving, setLeaving] = useState(false);
 
@@ -37,11 +40,15 @@ function Intro() {
     const interrupt = () => {
       if (leaving) return;
       setLeaving(true);
-
     };
     const autoTimer = window.setTimeout(() => setVisible(false), 4800);
     const onKey = (e: KeyboardEvent) => {
-      if (['Escape', 'Enter', 'Tab', 'ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End', ' '].includes(e.key)) interrupt();
+      if (
+        ['Escape', 'Enter', 'Tab', 'ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End', ' '].includes(
+          e.key,
+        )
+      )
+        interrupt();
     };
     window.addEventListener('keydown', onKey);
     window.addEventListener('wheel', interrupt, { passive: true });
@@ -59,7 +66,6 @@ function Intro() {
   const triggerExit = () => {
     if (leaving) return;
     setLeaving(true);
-
   };
 
   return (
@@ -78,7 +84,13 @@ function Intro() {
             <circle cx="1332" cy="556" r="50" fill="white" stroke="none" />
           </g>
         </mask>
-        <image href={logo} width="1750" height="860" mask="url(#ink)" style={{ filter: 'brightness(0) invert(1)' }} />
+        <image
+          href={logo}
+          width="1750"
+          height="860"
+          mask="url(#ink)"
+          style={{ filter: 'brightness(0) invert(1)' }}
+        />
       </svg>
       <button type="button" onClick={triggerExit}>
         Enter portfolio
@@ -106,7 +118,6 @@ export default function Portfolio() {
     return () => phone.removeEventListener('change', reset);
   }, []);
 
-
   useEffect(() => {
     const close = (e: KeyboardEvent) => {
       if (e.key === 'Escape' && menu) {
@@ -115,9 +126,9 @@ export default function Portfolio() {
       }
     };
     const dismiss = (event: PointerEvent) => {
-      if (event.target instanceof Element && !event.target.closest("header")) open(false);
+      if (event.target instanceof Element && !event.target.closest('header')) open(false);
     };
-    document.addEventListener("pointerdown", dismiss);
+    document.addEventListener('pointerdown', dismiss);
     window.addEventListener('keydown', close);
     return () => {
       document.removeEventListener('pointerdown', dismiss);
@@ -132,16 +143,20 @@ export default function Portfolio() {
       const target = event.target;
       if (!(target instanceof Element) || target.closest('input, textarea, select, label, .intro')) return;
       const control = target.closest('a, button, summary');
-      if (!control && (target.closest('p, h1, h2, h3, h4, li, small') || window.getSelection()?.toString())) return;
+      if (!control && (target.closest('p, h1, h2, h3, h4, li, small') || window.getSelection()?.toString()))
+        return;
       const mark = document.createElement('div');
       mark.className = 'surface-press';
       mark.style.left = event.clientX + 'px';
       mark.style.top = event.clientY + 'px';
       document.body.append(mark);
-      const pulse = mark.animate([
-        { transform: 'scale(.5)', opacity: 1 },
-        { transform: control ? 'scale(1.55)' : 'scale(2)', opacity: 0 },
-      ], { duration: 340, easing: 'cubic-bezier(.18,.7,.32,1)' });
+      const pulse = mark.animate(
+        [
+          { transform: 'scale(.5)', opacity: 1 },
+          { transform: control ? 'scale(1.55)' : 'scale(2)', opacity: 0 },
+        ],
+        { duration: 340, easing: 'cubic-bezier(.18,.7,.32,1)' },
+      );
       pulse.onfinish = pulse.oncancel = () => mark.remove();
     };
     document.addEventListener('click', press, true);
@@ -150,26 +165,45 @@ export default function Portfolio() {
 
   return (
     <>
-      <Analytics />
+      {typeof window !== 'undefined' && !['localhost', '127.0.0.1', '[::1]'].includes(location.hostname) && (
+        <Analytics />
+      )}
       <Intro />
-      <header onBlur={e => {
-        if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) open(false);
-      }}>
+      <header
+        onBlur={(e) => {
+          if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) open(false);
+        }}
+      >
         <a className="skip" href="#main-content">
           Skip to content
         </a>
         <a href="#home" onClick={() => open(false)}>
           <img className="logo" width="600" height="300" src={logo} alt="Aswin Binu home" />
         </a>
-        <button className="phone-trigger" type="button" aria-haspopup="dialog" aria-controls="phone-menu"
+        <button
+          className="phone-trigger"
+          type="button"
+          aria-haspopup="dialog"
+          aria-controls="phone-menu"
           onClick={() => {
             mobileMenu.current?.showModal();
-          }}>Menu</button>
-        <button className="menu-toggle" ref={trigger} type="button" aria-expanded={menu} aria-controls="nav" onClick={() => open(!menu)}>
+          }}
+        >
+          Menu
+        </button>
+        <button
+          className="menu-toggle"
+          ref={trigger}
+          type="button"
+          aria-expanded={menu}
+          aria-controls="nav"
+          onClick={() => open(!menu)}
+        >
           {menu ? 'Close' : 'Menu'}
         </button>
         <nav
-          id="nav" aria-label="Sections"
+          id="nav"
+          aria-label="Sections"
           className={menu ? 'open' : ''}
           onClick={() => {
             open(false);
@@ -190,14 +224,21 @@ export default function Portfolio() {
         <button type="button" onClick={() => mobileMenu.current?.close()}>
           Close <span aria-hidden="true">×</span>
         </button>
-        <nav aria-label="Portfolio sections" onClick={event => {
-          if (event.target instanceof Element && event.target.closest('a')) mobileMenu.current?.close();
-        }}>
+        <nav
+          aria-label="Portfolio sections"
+          onClick={(event) => {
+            if (event.target instanceof Element && event.target.closest('a')) mobileMenu.current?.close();
+          }}
+        >
           <a href="#home">Home</a>
           {Object.entries(links).map(([id, label]) => (
-            <a key={id} href={'#' + id}>{id === 'projects' ? 'Projects' : label}</a>
+            <a key={id} href={'#' + id}>
+              {id === 'projects' ? 'Projects' : label}
+            </a>
           ))}
-          <a href={site.resumeUrl} target="_blank" rel="noreferrer">Resume</a>
+          <a href={site.resumeUrl} target="_blank" rel="noreferrer">
+            Resume
+          </a>
         </nav>
       </dialog>
       <main id="main-content" tabIndex={-1}>
@@ -210,8 +251,8 @@ export default function Portfolio() {
               alt="Aswin Binu"
               src="/assets/portrait-colour-960.webp"
               srcSet="/assets/portrait-colour-480.webp 480w, /assets/portrait-colour-960.webp 960w"
-              sizes="(max-width:760px) 88vw, 44vw"
-              fetchPriority="high"
+              sizes="(max-width:760px) 78vw, 44vw"
+              {...{ fetchpriority: 'high' }}
             />
           </div>
           <h1>
@@ -222,20 +263,23 @@ export default function Portfolio() {
           </a>
           <div className="baseline">
             <p>
-              <em>{site.role}</em>{site.statusChip && <small>{site.statusChip}</small>}
+              <em>{site.role}</em>
+              {site.statusChip && <small>{site.statusChip}</small>}
             </p>
-            <div className="hero-actions"><a href="#projects">
-              View work</a><a href={site.resumeUrl}>Resume</a></div>
+            <div className="hero-actions">
+              <a href="#projects">View work</a>
+              <a href={site.resumeUrl}>Resume</a>
+            </div>
           </div>
         </section>
         <section id="about">
           <div className="about-media" aria-hidden="true" />
           <div>
             <h2>About</h2>
-            {site.aboutParagraphs.map(line => <p key={line}>{line}</p>)}
-            <a href="#internships">
-              View experience and academics
-            </a>
+            {site.aboutParagraphs.map((line) => (
+              <p key={line}>{line}</p>
+            ))}
+            <a href="#internships">View experience and academics</a>
           </div>
         </section>
         <Details />
